@@ -25,28 +25,31 @@ export const units = [
 		id: 'room',
 		number: '01',
 		name: 'Room',
+		facts: 'Up to 2 guests · Queen-size bed · Private bathroom',
 		description:
 			'A room with a queen-size bed, its own private bathroom, a small fridge, a kettle and a fold-out table for two. Air-conditioning, free WiFi and a flat-screen TV.',
 		image: 'room',
-		imageAlt: 'Room with double bed, wardrobe and fold-out table',
+		imageAlt: 'Room with queen-size bed, wardrobe and fold-out table',
 	},
 	{
 		id: 'studio',
 		number: '02',
 		name: 'Studio',
+		facts: 'Up to 2 guests · Queen-size bed · Kitchen',
 		description:
 			'A bright studio with a queen-size bed, its own kitchen with a breakfast bar, and a private bathroom. Air-conditioning, free WiFi and a flat-screen TV.',
 		image: 'studio',
-		imageAlt: 'Studio bedroom',
+		imageAlt: 'Studio with queen-size bed',
 	},
 	{
 		id: 'two-bedroom',
 		number: '03',
 		name: 'Two-Bedroom Apartment',
+		facts: 'Up to 4 guests · Two bedrooms · Kitchen',
 		description:
 			'Two bedrooms, a living room with a sofa bed, a dining area and a fully equipped kitchen. Air-conditioning, free WiFi and a flat-screen TV.',
 		image: 'twoBedroom',
-		imageAlt: 'Two-Bedroom Apartment dining area',
+		imageAlt: 'Two-Bedroom Apartment living room',
 	},
 ] as const;
 
