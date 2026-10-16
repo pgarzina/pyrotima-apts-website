@@ -1,0 +1,143 @@
+/*
+  Site-wide styles for Pyrotima Apartments.
+  Colours and fonts come from the "Limestone" design in Claude Design.
+  Change a colour here and it updates everywhere it is used.
+*/
+
+:root {
+	/* Colours */
+	--color-bg: #efebe3; /* warm limestone background */
+	--color-ink: #23271f; /* main text */
+	--color-muted: #4a4d44; /* body copy */
+	--color-subtle: #5f6257; /* small print */
+	--color-line: #cbc4b6; /* thin dividers */
+	--color-green: #2f5246; /* buttons and accents */
+	--color-green-label: #365a4d; /* small uppercase labels */
+	--color-cream: #f4f1ea; /* text on green */
+	--color-on-green-muted: #d6dfd9;
+	--color-on-green-line: #9fb5ab;
+	--color-missing-bg: #fff1c2; /* yellow "missing content" tags */
+	--color-missing-ink: #5c4400;
+
+	/* Fonts */
+	--font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+	--font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Spacing that grows with the screen width */
+	--gutter: clamp(20px, 5.6vw, 72px);
+	--section-gap: clamp(72px, 10vw, 120px);
+
+	/* Height of the sticky mobile header, so jump links don't hide under it */
+	--header-offset: 80px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover {
+	opacity: 0.75;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--color-green);
+	outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-weight: 400;
+}
+
+p {
+	margin: 0;
+}
+
+/* Sections you can jump to stop below the sticky header */
+[id] {
+	scroll-margin-top: var(--header-offset);
+}
+
+/* ---------- Reusable pieces ---------- */
+
+/* Small uppercase label, e.g. "ZADAR OLD TOWN · CROATIA" */
+.eyebrow {
+	font-size: 13px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-green-label);
+}
+
+/* Green "Book your stay" button */
+.button {
+	display: inline-block;
+	background: var(--color-green);
+	color: var(--color-cream);
+	font-weight: 500;
+	font-size: 16px;
+	padding: 18px 32px;
+	text-align: center;
+}
+
+/* Section headings */
+.section-title {
+	font-size: clamp(36px, 5vw, 52px);
+}
+
+.section-title--small {
+	font-size: clamp(30px, 3.6vw, 36px);
+}
+
+/* Striped box used where something (like the map) isn't ready yet */
+.striped-placeholder {
+	background: repeating-linear-gradient(45deg, #e6e1d6 0 10px, #ddd7ca 10px 20px);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 16px;
+	font-family: var(--font-mono);
+	font-size: 13px;
+	color: var(--color-subtle);
+}
+
+/* Hide something visually but keep it for screen readers */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}

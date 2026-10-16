@@ -1,0 +1,240 @@
+---
+/*
+  Site header.
+  - Desktop (wider than 900px): a cream bar floating over the hero photo,
+    with every link visible.
+  - Mobile: a bar that sticks to the top of the screen, with a "Menu"
+    button that opens a full-screen menu.
+*/
+import { site, units } from '../data/site';
+---
+
+<header class="header">
+	<a href="/" class="logo">{site.name}</a>
+
+	<nav class="desktop-nav" aria-label="Main">
+		{units.map((unit) => <a href={`#${unit.id}`}>{unit.name}</a>)}
+		<span class="divider" aria-hidden="true"></span>
+		<a href="#location">Location</a>
+		<a href="#contact">Contact</a>
+		<a href="#book" class="button nav-button">Book your stay</a>
+	</nav>
+
+	<button
+		class="menu-button"
+		type="button"
+		aria-expanded="false"
+		aria-controls="mobile-menu"
+		data-menu-open
+	>
+		<span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+		Menu
+	</button>
+</header>
+
+<!-- Full-screen mobile menu. Hidden until the Menu button is pressed. -->
+<div id="mobile-menu" class="mobile-menu" hidden>
+	<div class="mobile-menu-top">
+		<span class="logo">{site.name}</span>
+		<button class="menu-button" type="button" data-menu-close>Close</button>
+	</div>
+	<nav class="mobile-menu-nav" aria-label="Mobile">
+		<span class="eyebrow">Units</span>
+		{units.map((unit) => <a class="mobile-unit-link" href={`#${unit.id}`}>{unit.name}</a>)}
+		<div class="mobile-small-links">
+			<a href="#location">Location</a>
+			<a href="#contact">Contact</a>
+		</div>
+	</nav>
+	<div class="mobile-menu-bottom">
+		<a href="#book" class="button">Book your stay</a>
+		<span>{site.address.short}</span>
+	</div>
+</div>
+
+<script>
+	// Open and close the mobile menu.
+	const menu = document.getElementById('mobile-menu')!;
+	const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+	const closeButton = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+
+	function setMenu(open: boolean) {
+		menu.hidden = !open;
+		openButton.setAttribute('aria-expanded', String(open));
+		document.body.style.overflow = open ? 'hidden' : ''; // stop the page scrolling behind it
+		(open ? closeButton : openButton).focus();
+	}
+
+	openButton.addEventListener('click', () => setMenu(true));
+	closeButton.addEventListener('click', () => setMenu(false));
+	// Clicking any link in the menu closes it
+	menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && !menu.hidden) setMenu(false);
+	});
+	// If the window is widened past the mobile size, close the menu
+	window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+		if (event.matches && !menu.hidden) setMenu(false);
+	});
+</script>
+
+<style>
+	.header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px 32px;
+		background: var(--color-bg);
+		z-index: 20;
+	}
+
+	.logo {
+		font-family: var(--font-serif);
+		font-size: 22px;
+		white-space: nowrap;
+	}
+
+	.desktop-nav {
+		display: none;
+	}
+
+	.menu-button {
+		height: 44px;
+		padding: 0 16px;
+		border: 1px solid var(--color-line);
+		background: none;
+		font-family: var(--font-sans);
+		font-size: 15px;
+		color: var(--color-ink);
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.menu-icon {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.menu-icon span {
+		width: 16px;
+		height: 1.5px;
+		background: var(--color-ink);
+	}
+
+	/* Mobile: header sticks to the top of the screen */
+	@media (max-width: 900px) {
+		.header {
+			position: sticky;
+			top: 0;
+			padding: 10px 10px 10px 20px;
+			border-bottom: 1px solid var(--color-line);
+		}
+	}
+
+	/* Desktop: header floats over the hero photo */
+	@media (min-width: 901px) {
+		.header {
+			position: absolute;
+			top: 28px;
+			left: 40px;
+			right: 40px;
+			flex-wrap: wrap;
+			padding: 12px 12px 12px 24px;
+		}
+
+		.logo {
+			font-size: 26px;
+		}
+
+		.desktop-nav {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px 24px;
+			align-items: center;
+			font-size: 15px;
+			white-space: nowrap;
+		}
+
+		.divider {
+			width: 1px;
+			height: 18px;
+			background: var(--color-line);
+		}
+
+		.nav-button {
+			font-size: 15px;
+			padding: 11px 20px;
+		}
+
+		.menu-button {
+			display: none;
+		}
+	}
+
+	/* ---------- Mobile menu ---------- */
+
+	.mobile-menu {
+		position: fixed;
+		inset: 0;
+		z-index: 60;
+		background: var(--color-bg);
+		display: flex;
+		flex-direction: column;
+		overflow-y: auto;
+	}
+
+	.mobile-menu[hidden] {
+		display: none;
+	}
+
+	.mobile-menu-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 10px 10px 20px;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.mobile-menu-nav {
+		padding: 24px 20px;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mobile-menu-nav .eyebrow {
+		padding-bottom: 8px;
+	}
+
+	.mobile-unit-link {
+		font-family: var(--font-serif);
+		font-size: 34px;
+		padding: 12px 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.mobile-unit-link:last-of-type {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.mobile-small-links {
+		display: flex;
+		gap: 28px;
+		padding-top: 24px;
+		font-size: 17px;
+	}
+
+	.mobile-menu-bottom {
+		margin-top: auto;
+		padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		font-size: 14px;
+		color: var(--color-subtle);
+		text-align: center;
+	}
+</style>

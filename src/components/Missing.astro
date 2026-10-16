@@ -1,0 +1,24 @@
+---
+/*
+  A yellow tag that marks content you still need to supply.
+  Usage: <Missing>Phone number</Missing>
+  Search the project for "<Missing" to find everything left to fill in.
+*/
+---
+
+<span class="missing"><slot /></span>
+
+<style>
+	.missing {
+		display: inline-block;
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		line-height: 1.4;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		background: var(--color-missing-bg);
+		color: var(--color-missing-ink);
+		padding: 3px 6px;
+	}
+</style>

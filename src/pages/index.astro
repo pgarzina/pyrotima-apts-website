@@ -1,16 +1,708 @@
 ---
+/*
+  Homepage. Sections from top to bottom:
+  hero → units → guest ratings → booking → location → nearby → good to know → footer
+  Text comes from src/data/site.ts; photos from src/assets/.
+*/
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Missing from '../components/Missing.astro';
+import { site, units, ratings, ratingNote, listings, nearby, goodToKnow } from '../data/site';
+
+import streetView from '../assets/street-view.jpg';
+import room from '../assets/room.jpg';
+import studio from '../assets/studio.jpg';
+import twoBedroom from '../assets/two-bedroom-dining.jpg';
+
+const unitImages = { room, studio, twoBedroom };
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Pyrotima Apartments · Zadar Old Town, Croatia"
+	description="A room, a studio and a two-bedroom apartment in Zadar’s Old Town, a few steps from the Duke’s Palace. Free WiFi and air-conditioning."
+>
+	<div class="page">
+		<Header />
+
+		<main>
+			<!-- ========== Hero ========== -->
+			<section class="hero">
+				<Image
+					src={streetView}
+					alt="View from the window onto a stone street in Zadar"
+					class="hero-image"
+					widths={[480, 768, 1024]}
+					sizes="(max-width: 1280px) 100vw, 1280px"
+					loading="eager"
+					fetchpriority="high"
+				/>
+				<div class="hero-card">
+					<div class="eyebrow">{site.tagline}</div>
+					<h1>Three places to stay in Zadar’s Old Town.</h1>
+					<p class="lead">
+						A room, a studio and a two-bedroom apartment, a few steps from the Duke’s Palace and a
+						minute’s walk from People’s Square. Each has free WiFi and air-conditioning.
+					</p>
+					<a href="#book" class="button hero-button">Book your stay</a>
+				</div>
+			</section>
+
+			<!-- ========== The units ========== -->
+			<section class="section units" aria-labelledby="units-title">
+				<h2 id="units-title" class="section-title">The units</h2>
+				{
+					units.map((unit) => (
+						<article id={unit.id} class="unit">
+							<div class="unit-text">
+								<span class="unit-number">{unit.number}</span>
+								<div class="unit-body">
+									<h3>{unit.name}</h3>
+									<p>{unit.description}</p>
+									<Missing>Unit page · not built yet</Missing>
+								</div>
+							</div>
+							<Image
+								src={unitImages[unit.image]}
+								alt={unit.imageAlt}
+								class="unit-image"
+								widths={[400, 640, 1024]}
+								sizes="(max-width: 900px) 100vw, 560px"
+							/>
+						</article>
+					))
+				}
+			</section>
+
+			<!-- ========== Guest ratings ========== -->
+			<section class="section ratings-section" aria-labelledby="ratings-title">
+				<div class="stack-12">
+					<div class="eyebrow">Guest ratings</div>
+					<h2 id="ratings-title" class="section-title">What guests have said</h2>
+				</div>
+
+				<div class="ratings">
+					{
+						ratings.map((r) => (
+							<div class="rating">
+								<div class="rating-score">
+									<span class="score">{r.score}</span>
+									<span class="out-of">/ {r.outOf}</span>
+								</div>
+								<span class="rating-label">{r.label}</span>
+								<span class="rating-source">{r.source}</span>
+							</div>
+						))
+					}
+				</div>
+
+				<p class="body-text">{ratingNote}</p>
+
+				<div class="stack-16">
+					<span class="find-us">You can also find us on</span>
+					<div class="listings">
+						{
+							listings.map((l) =>
+								l.url ? (
+									<a class="listing" href={l.url} target="_blank" rel="noopener">
+										<span class="listing-name">
+											<strong>{l.site}</strong>
+											<span>{l.detail}</span>
+										</span>
+										<span class="listing-link">View listing →</span>
+									</a>
+								) : (
+									<div class="listing">
+										<span class="listing-name">
+											<strong>{l.site}</strong>
+											<span>{l.detail}</span>
+										</span>
+										<Missing>Link needed</Missing>
+									</div>
+								),
+							)
+						}
+					</div>
+				</div>
+			</section>
+
+			<!-- ========== Booking (Rentlio placeholder) ========== -->
+			<section id="book" class="book" aria-labelledby="book-title">
+				<div class="book-top">
+					<h2 id="book-title">Book your stay</h2>
+					<span>Availability for all three units</span>
+				</div>
+				<!-- PLACEHOLDER: the Rentlio booking widget will be embedded here -->
+				<div class="book-placeholder">
+					<strong>Booking engine placeholder</strong>
+					<span>The Rentlio booking widget will be embedded here</span>
+				</div>
+			</section>
+
+			<!-- ========== Location ========== -->
+			<section id="location" class="section location" aria-labelledby="location-title">
+				<div class="stack-24">
+					<div class="eyebrow">Location</div>
+					<h2 id="location-title" class="address">
+						{site.address.street}<br />{site.address.city}
+					</h2>
+					<div class="stack-8">
+						<strong class="body-strong">Located in the historic old town</strong>
+						<p class="body-text">
+							The streets in Zadar’s old town are paved with marble and lined with the remains of
+							its Roman and Venetian history. Check out the Sea Organ – steps on the waterfront that
+							make “music” when the water passes through pipes underneath.
+						</p>
+					</div>
+					<a href={site.address.mapsUrl} target="_blank" rel="noopener" class="text-link">
+						Open in Google Maps →
+					</a>
+				</div>
+				<!-- PLACEHOLDER: an embedded map can go here later -->
+				<div class="striped-placeholder map-placeholder">
+					<span>Map embed · {site.address.street}</span>
+					<Missing>Map not added yet</Missing>
+				</div>
+			</section>
+
+			<!-- ========== What's nearby ========== -->
+			<section class="nearby-section" aria-labelledby="nearby-title">
+				<div class="nearby-top">
+					<h2 id="nearby-title" class="section-title--small">What’s nearby</h2>
+					<span class="source-note">Distances from Booking.com</span>
+				</div>
+				<div class="nearby">
+					{
+						nearby.map((group) => (
+							<div class="nearby-group">
+								<h3 class="nearby-title">{group.title}</h3>
+								<ul>
+									{group.places.map(([place, distance]) => (
+										<li>
+											<span>{place}</span>
+											<span class="distance">{distance}</span>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- ========== Good to know ========== -->
+			<section class="good-to-know" aria-labelledby="gtk-title">
+				<div class="gtk-top">
+					<h2 id="gtk-title" class="section-title--small">Good to know</h2>
+					<Missing>Please confirm · from an AI overview</Missing>
+				</div>
+				<dl class="facts">
+					{
+						goodToKnow.map((item) => (
+							<div class="fact">
+								<dt>{item.label}</dt>
+								<dd>{item.value}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</section>
+		</main>
+
+		<!-- ========== Footer / contact ========== -->
+		<footer id="contact" class="footer">
+			<span class="footer-name">{site.name}</span>
+			<div class="footer-details">
+				<span>{site.address.short}</span>
+				{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Missing>Phone</Missing>}
+				{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Missing>Email</Missing>}
+			</div>
+		</footer>
+	</div>
+
+	<!-- Mobile only: "Book your stay" bar fixed to the bottom of the screen -->
+	<div class="mobile-book-bar">
+		<a href="#book" class="button">Book your stay</a>
+	</div>
+</BaseLayout>
+
+<style>
+	/* The whole page is at most 1280px wide and centred */
+	.page {
+		position: relative;
+		max-width: 1280px;
+		margin: 0 auto;
+	}
+
+	/* Small helpers for vertical spacing */
+	.stack-8,
+	.stack-12,
+	.stack-16,
+	.stack-24 {
+		display: flex;
+		flex-direction: column;
+	}
+	.stack-8 { gap: 8px; }
+	.stack-12 { gap: 12px; }
+	.stack-16 { gap: 16px; }
+	.stack-24 { gap: 24px; }
+
+	.section {
+		padding: var(--section-gap) var(--gutter) 0;
+	}
+
+	.body-text,
+	.lead {
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--color-muted);
+		text-wrap: pretty;
+	}
+
+	.body-strong {
+		font-size: 17px;
+		font-weight: 500;
+	}
+
+	.text-link {
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--color-green);
+	}
+
+	/* ---------- Hero ---------- */
+
+	.hero-image {
+		width: 100%;
+		object-fit: cover;
+	}
+
+	.hero-card {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: 32px 20px 0;
+	}
+
+	.hero-card h1 {
+		font-size: 42px;
+		line-height: 1.04;
+		letter-spacing: -0.01em;
+	}
+
+	/* Mobile: photo on top, text below */
+	@media (max-width: 900px) {
+		.hero-image {
+			height: auto;
+			aspect-ratio: 4 / 5;
+			max-height: 70vh;
+		}
+	}
+
+	/* Desktop: full-width photo with the text card on top of it */
+	@media (min-width: 901px) {
+		.hero {
+			position: relative;
+			height: 760px;
+		}
+
+		.hero-image {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+		}
+
+		.hero-card {
+			position: absolute;
+			left: 40px;
+			bottom: 40px;
+			width: min(560px, calc(100% - 80px));
+			background: var(--color-bg);
+			padding: 44px 44px 40px;
+			gap: 22px;
+		}
+
+		.hero-card h1 {
+			font-size: 60px;
+			line-height: 1.02;
+		}
+
+		.hero-button {
+			align-self: flex-start;
+		}
+	}
+
+	/* ---------- Units ---------- */
+
+	.units .section-title {
+		margin-bottom: 40px;
+	}
+
+	.unit {
+		display: flex;
+		flex-wrap: wrap-reverse; /* on narrow screens the photo goes above the text */
+		gap: 24px 40px;
+		align-items: center;
+		border-top: 1px solid var(--color-line);
+		padding: 36px 0;
+	}
+
+	.unit:last-of-type {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.unit-text {
+		flex: 1 1 320px;
+		min-width: 0;
+		display: flex;
+		gap: clamp(16px, 3vw, 40px);
+		align-items: flex-start;
+	}
+
+	.unit-number {
+		font-family: var(--font-serif);
+		font-size: 28px;
+		line-height: 1.3;
+		color: var(--color-green);
+	}
+
+	.unit-body {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+	}
+
+	.unit-body h3 {
+		font-size: clamp(30px, 4vw, 40px);
+	}
+
+	.unit-body p {
+		font-size: 16px;
+		line-height: 1.6;
+		color: var(--color-muted);
+		text-wrap: pretty;
+	}
+
+	.unit-image {
+		flex: 0.9 1 300px;
+		min-width: 0;
+		width: 100%;
+		height: auto; /* let aspect-ratio decide the height, not the image file */
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	/* ---------- Ratings ---------- */
+
+	.ratings-section {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+
+	.ratings {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+		gap: 32px;
+	}
+
+	.rating {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		border-top: 1px solid var(--color-line);
+		padding-top: 20px;
+	}
+
+	.rating-score {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	.score {
+		font-family: var(--font-serif);
+		font-size: clamp(52px, 6vw, 64px);
+		line-height: 1;
+		color: var(--color-green);
+	}
+
+	.out-of,
+	.rating-source {
+		color: var(--color-subtle);
+	}
+
+	.out-of { font-size: 15px; }
+	.rating-label { font-size: 16px; }
+	.rating-source { font-size: 14px; }
+
+	.find-us {
+		font-size: 15px;
+		color: var(--color-muted);
+	}
+
+	.listings {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 16px;
+	}
+
+	.listing {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		border: 1px solid var(--color-line);
+		padding: 18px 24px;
+	}
+
+	.listing-name {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.listing-name strong {
+		font-size: 17px;
+		font-weight: 500;
+	}
+
+	.listing-name span {
+		font-size: 14px;
+		color: var(--color-subtle);
+	}
+
+	.listing-link {
+		font-size: 14px;
+		color: var(--color-green);
+		white-space: nowrap;
+	}
+
+	/* ---------- Booking ---------- */
+
+	.book {
+		margin: var(--section-gap) var(--gutter) 0;
+		background: var(--color-green);
+		color: var(--color-cream);
+		padding: clamp(24px, 5vw, 64px);
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.book-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 12px 40px;
+	}
+
+	.book-top h2 {
+		font-size: clamp(34px, 4.6vw, 48px);
+	}
+
+	.book-top span {
+		font-size: 15px;
+		color: var(--color-on-green-muted);
+	}
+
+	.book-placeholder {
+		min-height: 200px;
+		border: 1.5px dashed var(--color-on-green-line);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 16px;
+		font-family: var(--font-mono);
+		font-size: 13px;
+		color: var(--color-on-green-muted);
+	}
+
+	.book-placeholder strong {
+		color: #fff;
+		font-weight: 500;
+	}
+
+	/* ---------- Location ---------- */
+
+	.location {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		gap: 64px;
+		align-items: start;
+	}
+
+	.address {
+		font-size: clamp(32px, 4.4vw, 44px);
+		line-height: 1.1;
+	}
+
+	.map-placeholder {
+		aspect-ratio: 4 / 3;
+	}
+
+	.map-placeholder > :global(.missing) {
+		align-self: center;
+	}
+
+	/* ---------- Nearby ---------- */
+
+	.nearby-section {
+		padding: clamp(48px, 7vw, 72px) var(--gutter) 0;
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.nearby-top,
+	.gtk-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 12px;
+	}
+
+	.source-note {
+		font-size: 13px;
+		color: var(--color-subtle);
+	}
+
+	.nearby {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 40px 48px;
+	}
+
+	.nearby-title {
+		font-family: var(--font-sans);
+		font-size: 13px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-green-label);
+		padding-bottom: 12px;
+	}
+
+	.nearby ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nearby li {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		border-top: 1px solid var(--color-line);
+		padding: 10px 0;
+		font-size: 15px;
+	}
+
+	.distance {
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	/* ---------- Good to know ---------- */
+
+	.good-to-know {
+		margin: clamp(64px, 8vw, 96px) var(--gutter) var(--section-gap);
+		padding: 40px 0;
+		border-top: 1px solid var(--color-line);
+		border-bottom: 1px solid var(--color-line);
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.gtk-top {
+		align-items: center;
+	}
+
+	.facts {
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+		gap: 24px 32px;
+	}
+
+	.fact {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.fact dt {
+		font-size: 13px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-subtle);
+	}
+
+	.fact dd {
+		margin: 0;
+		font-size: 18px;
+	}
+
+	/* ---------- Footer ---------- */
+
+	.footer {
+		border-top: 1px solid var(--color-line);
+		margin: 0 var(--gutter);
+		padding: 44px 0 56px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 24px 40px;
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.footer-name {
+		font-family: var(--font-serif);
+		font-size: 24px;
+		color: var(--color-ink);
+	}
+
+	.footer-details {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px 48px;
+	}
+
+	/* ---------- Mobile booking bar ---------- */
+
+	.mobile-book-bar {
+		display: none;
+	}
+
+	@media (max-width: 900px) {
+		.mobile-book-bar {
+			display: block;
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 30;
+			background: var(--color-bg);
+			border-top: 1px solid var(--color-line);
+			padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+		}
+
+		.mobile-book-bar .button {
+			display: block;
+			padding: 15px 20px;
+		}
+
+		/* Leave room at the bottom so the bar doesn't cover the footer */
+		.page {
+			padding-bottom: 80px;
+		}
+	}
+</style>

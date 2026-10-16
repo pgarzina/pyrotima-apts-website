@@ -1,0 +1,128 @@
+/*
+  All the text content for the homepage lives here, separate from the layout.
+  To change a description, rating or link, edit it in this file.
+
+  Anything set to `null` is MISSING: the page shows a yellow
+  "missing" tag in its place until you fill it in.
+*/
+
+export const site = {
+	name: 'Pyrotima Apartments',
+	tagline: 'Zadar Old Town · Croatia',
+	address: {
+		street: 'Done Ive Prodana 12',
+		city: 'Zadar, Croatia',
+		short: 'Done Ive Prodana 12, Zadar',
+		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Done+Ive+Prodana+12+Zadar',
+	},
+	// MISSING: add your phone number and email, e.g. '+385 91 234 5678'
+	phone: null as string | null,
+	email: null as string | null,
+};
+
+export const units = [
+	{
+		id: 'room',
+		number: '01',
+		name: 'Room',
+		description:
+			'A room with a queen-size bed, its own private bathroom, a small fridge, a kettle and a fold-out table for two. Air-conditioning, free WiFi and a flat-screen TV.',
+		image: 'room',
+		imageAlt: 'Room with double bed, wardrobe and fold-out table',
+	},
+	{
+		id: 'studio',
+		number: '02',
+		name: 'Studio',
+		description:
+			'A bright studio with a queen-size bed, its own kitchen with a breakfast bar, and a private bathroom. Air-conditioning, free WiFi and a flat-screen TV.',
+		image: 'studio',
+		imageAlt: 'Studio bedroom',
+	},
+	{
+		id: 'two-bedroom',
+		number: '03',
+		name: 'Two-Bedroom Apartment',
+		description:
+			'Two bedrooms, a living room with a sofa bed, a dining area and a fully equipped kitchen. Air-conditioning, free WiFi and a flat-screen TV.',
+		image: 'twoBedroom',
+		imageAlt: 'Two-Bedroom Apartment dining area',
+	},
+] as const;
+
+export const ratings = [
+	{ score: '4.6', outOf: '5', label: 'Pyrotima Apartments', source: 'Google · 35 reviews' },
+	{ score: '9.3', outOf: '10', label: 'Two-Bedroom Apartment', source: 'Booking.com' },
+	{ score: '8.6', outOf: '10', label: 'Studio', source: 'Booking.com' },
+	{ score: '8.6', outOf: '10', label: 'Room', source: 'Booking.com' },
+];
+
+export const ratingNote =
+	'Couples rated the location of the Studio and Room 9.7 for a two-person trip on Booking.com.';
+
+// `url: null` = link not supplied yet
+export const listings = [
+	{
+		site: 'Booking.com',
+		detail: 'Two-Bedroom Apartment',
+		url: 'https://www.booking.com/hotel/hr/pyrotima-apartments.html',
+	},
+	{
+		site: 'Booking.com',
+		detail: 'Studio and Room',
+		url: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
+	},
+	{
+		site: 'Expedia',
+		detail: 'All three units',
+		url: 'https://www.expedia.com/Zadar-Hotels-Pyrotima-Apartments.h38536339.Hotel-Information',
+	},
+	{ site: 'Google', detail: 'Reviews', url: null }, // MISSING: Google reviews link
+	{ site: 'Airbnb', detail: 'Listing', url: null }, // MISSING: Airbnb listing link
+] as { site: string; detail: string; url: string | null }[];
+
+export const nearby = [
+	{
+		title: 'Around the corner',
+		places: [
+			['Duke’s Palace', '50 m'],
+			['Zadar People’s Square', '50 m'],
+			['Five Wells Square', '100 m'],
+			['Museum of Illusions Zadar', '100 m'],
+			['The Museum of Ancient Glass', '100 m'],
+			['The Captain’s Tower', '150 m'],
+			['Queen Jelena Madijevka Park', '200 m'],
+			['Zadar Land City Gate', '300 m'],
+			['Citadela', '300 m'],
+			['Zadar National Museum', '400 m'],
+		],
+	},
+	{
+		title: 'Top attractions',
+		places: [
+			['Archaeological Museum Zadar', '400 m'],
+			['Vladimir Nazor Park', '400 m'],
+			['Roman Forum', '450 m'],
+			['Palace of the Governor General', '800 m'],
+			['Greeting to the Sun', '900 m'],
+		],
+	},
+	{
+		title: 'Beaches',
+		places: [
+			['Kolovare Beach', '1.1 km'],
+			['Maestrala Beach', '1.2 km'],
+			['Karma Beach', '1.7 km'],
+			['Podbrig Beach', '2.5 km'],
+			['Uskok Beach', '3.2 km'],
+		],
+	},
+];
+
+// TO CONFIRM: these came from an AI-generated overview in the design, not from you
+export const goodToKnow = [
+	{ label: 'Check-in', value: '2:00 pm – midnight' },
+	{ label: 'Check-out', value: 'By 10:00 am' },
+	{ label: 'Pets', value: 'Not allowed' },
+	{ label: 'Airport shuttle', value: 'Available on request' },
+];
