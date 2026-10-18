@@ -1,0 +1,45 @@
+---
+/*
+  Site footer, shared by every page. (The "Contact" link jumps to the
+  Contact section above it, not here.)
+  Its side margin follows the page's --gutter, so it lines up with the content above.
+*/
+import Missing from './Missing.astro';
+import { site } from '../data/site';
+---
+
+<footer class="footer">
+	<span class="footer-name">{site.name}</span>
+	<div class="footer-details">
+		<span>{site.address.short}</span>
+		{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Missing>Phone</Missing>}
+		{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Missing>Email</Missing>}
+	</div>
+</footer>
+
+<style>
+	.footer {
+		border-top: 1px solid var(--color-line);
+		margin: 0 var(--gutter);
+		padding: 44px 0 56px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 24px 40px;
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.footer-name {
+		font-family: var(--font-serif);
+		font-size: 24px;
+		color: var(--color-ink);
+	}
+
+	.footer-details {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px 48px;
+	}
+</style>

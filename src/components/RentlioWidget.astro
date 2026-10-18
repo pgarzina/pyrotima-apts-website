@@ -1,0 +1,41 @@
+---
+/*
+  Booking widget for one unit.
+  PLACEHOLDER: the owner will supply the Rentlio embed code for each unit.
+  When it arrives, replace the placeholder box below with that code.
+*/
+import { units, type UnitSlug } from '../data/units';
+
+interface Props {
+	unit: UnitSlug;
+}
+
+const unit = units.find((u) => u.slug === Astro.props.unit)!;
+---
+
+<div class="rentlio-placeholder">
+	<strong>Booking engine placeholder</strong>
+	<span>Rentlio widget for the {unit.short}</span>
+</div>
+
+<style>
+	.rentlio-placeholder {
+		min-height: 280px;
+		border: 1.5px dashed var(--color-on-green-line);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 20px;
+		font-family: var(--font-mono);
+		font-size: 13px;
+		color: var(--color-on-green-muted);
+	}
+
+	.rentlio-placeholder strong {
+		color: #fff;
+		font-weight: 500;
+	}
+</style>

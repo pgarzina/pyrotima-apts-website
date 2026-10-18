@@ -1,0 +1,148 @@
+---
+/*
+  "Questions before you book?" contact panel, shared by every page.
+  The header and menu "Contact" links jump here (#contact).
+  Phone and email come from src/data/site.ts (the footer uses the same values).
+  While they are missing, a yellow placeholder shows instead and the
+  "Call us" / "Send an email" links are inactive.
+*/
+import { site } from '../data/site';
+
+interface Props {
+	// The homepage needs extra space between this panel and the footer
+	spaceBelow?: boolean;
+}
+
+const { spaceBelow = false } = Astro.props;
+
+const methods = [
+	{
+		label: 'Phone',
+		value: site.phone,
+		placeholder: '[+385 phone number]',
+		href: site.phone ? `tel:${site.phone.replace(/\s/g, '')}` : null,
+		action: 'Call us →',
+	},
+	{
+		label: 'Email',
+		value: site.email,
+		placeholder: '[email address]',
+		href: site.email ? `mailto:${site.email}` : null,
+		action: 'Send an email →',
+	},
+];
+---
+
+<section
+	id="contact"
+	class:list={['contact', { 'contact--space-below': spaceBelow }]}
+	aria-labelledby="contact-title"
+>
+	<div class="contact-intro">
+		<div class="eyebrow">Contact</div>
+		<h2 id="contact-title">Questions before you book?</h2>
+		<p>Call or email us directly.</p>
+	</div>
+
+	<div class="contact-methods">
+		{
+			methods.map((method) => (
+				<div class="method">
+					<span class="method-label">{method.label}</span>
+					{method.value ? (
+						<span class="method-value">{method.value}</span>
+					) : (
+						<span class="method-placeholder">{method.placeholder}</span>
+					)}
+					{method.href ? (
+						<a class="method-action" href={method.href}>
+							{method.action}
+						</a>
+					) : (
+						<span class="method-action">{method.action}</span>
+					)}
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.contact {
+		margin: clamp(64px, 8vw, 96px) var(--gutter) 0;
+		background: var(--color-card);
+		padding: clamp(28px, 5vw, 64px);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+		gap: 40px 64px;
+		align-items: start;
+	}
+
+	.contact--space-below {
+		margin-bottom: clamp(72px, 10vw, 120px);
+	}
+
+	.contact-intro {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.contact-intro h2 {
+		font-size: clamp(36px, 5vw, 52px);
+		line-height: 1.05;
+	}
+
+	.contact-intro p {
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--color-muted);
+		text-wrap: pretty;
+	}
+
+	.contact-methods {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 24px 40px;
+	}
+
+	.method {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		border-top: 1px solid var(--color-line);
+		padding-top: 20px;
+	}
+
+	.method-label {
+		font-size: 13px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-subtle);
+	}
+
+	/* Real phone number / email address */
+	.method-value {
+		font-family: var(--font-serif);
+		font-size: 28px;
+		line-height: 1.2;
+		overflow-wrap: anywhere;
+	}
+
+	/* MISSING: yellow tag until the real value is added in src/data/site.ts */
+	.method-placeholder {
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: 13px;
+		background: var(--color-missing-bg);
+		color: var(--color-missing-ink);
+		padding: 4px 8px;
+		white-space: nowrap;
+	}
+
+	.method-action {
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--color-green);
+	}
+</style>

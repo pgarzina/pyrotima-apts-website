@@ -1,19 +1,40 @@
 ---
 /*
-  Site header.
-  - Desktop (wider than 900px): a cream bar floating over the hero photo,
-    with every link visible.
+  Site header, shared by every page.
+  - Desktop (wider than 900px): a bar with every link visible.
+    `overlay` makes it float over the homepage hero photo; otherwise it is a
+    plain row with a line underneath (unit pages).
   - Mobile: a bar that sticks to the top of the screen, with a "Menu"
     button that opens a full-screen menu.
+  `current` marks the unit page being viewed (underlined, "Viewing" in the menu).
+  Location, Contact and "Book your stay" jump to those sections on the current page.
 */
-import { site, units } from '../data/site';
+import { site } from '../data/site';
+import { units, unitUrl, type UnitSlug } from '../data/units';
+
+interface Props {
+	overlay?: boolean;
+	current?: UnitSlug;
+}
+
+const { overlay = false, current } = Astro.props;
 ---
 
-<header class="header">
+<header class:list={['header', { 'header--overlay': overlay }]}>
 	<a href="/" class="logo">{site.name}</a>
 
 	<nav class="desktop-nav" aria-label="Main">
-		{units.map((unit) => <a href={`#${unit.id}`}>{unit.name}</a>)}
+		{
+			units.map((unit) => (
+				<a
+					href={unitUrl(unit.slug)}
+					class:list={{ current: unit.slug === current }}
+					aria-current={unit.slug === current ? 'page' : undefined}
+				>
+					{unit.name}
+				</a>
+			))
+		}
 		<span class="divider" aria-hidden="true"></span>
 		<a href="#location">Location</a>
 		<a href="#contact">Contact</a>
@@ -35,12 +56,23 @@ import { site, units } from '../data/site';
 <!-- Full-screen mobile menu. Hidden until the Menu button is pressed. -->
 <div id="mobile-menu" class="mobile-menu" hidden>
 	<div class="mobile-menu-top">
-		<span class="logo">{site.name}</span>
+		<a href="/" class="logo">{site.name}</a>
 		<button class="menu-button" type="button" data-menu-close>Close</button>
 	</div>
 	<nav class="mobile-menu-nav" aria-label="Mobile">
 		<span class="eyebrow">Units</span>
-		{units.map((unit) => <a class="mobile-unit-link" href={`#${unit.id}`}>{unit.name}</a>)}
+		{
+			units.map((unit) => (
+				<a
+					class="mobile-unit-link"
+					href={unitUrl(unit.slug)}
+					aria-current={unit.slug === current ? 'page' : undefined}
+				>
+					<span>{unit.name}</span>
+					{unit.slug === current && <span class="viewing">Viewing</span>}
+				</a>
+			))
+		}
 		<div class="mobile-small-links">
 			<a href="#location">Location</a>
 			<a href="#contact">Contact</a>
@@ -58,17 +90,17 @@ import { site, units } from '../data/site';
 	const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
 	const closeButton = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
 
-	function setMenu(open: boolean) {
+	function setMenu(open: boolean, moveFocus = true) {
 		menu.hidden = !open;
 		openButton.setAttribute('aria-expanded', String(open));
 		document.body.style.overflow = open ? 'hidden' : ''; // stop the page scrolling behind it
-		(open ? closeButton : openButton).focus();
+		if (moveFocus) (open ? closeButton : openButton).focus();
 	}
 
 	openButton.addEventListener('click', () => setMenu(true));
 	closeButton.addEventListener('click', () => setMenu(false));
-	// Clicking any link in the menu closes it
-	menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+	// Tapping any link in the menu closes it first, then the page jumps to the link
+	menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false, false)));
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape' && !menu.hidden) setMenu(false);
 	});
@@ -134,15 +166,22 @@ import { site, units } from '../data/site';
 		}
 	}
 
-	/* Desktop: header floats over the hero photo */
 	@media (min-width: 901px) {
+		/* Desktop, unit pages: a plain row with a line underneath */
 		.header {
+			flex-wrap: wrap;
+			padding: 20px 40px;
+			border-bottom: 1px solid var(--color-line);
+		}
+
+		/* Desktop, homepage: floats over the hero photo */
+		.header--overlay {
 			position: absolute;
 			top: 28px;
 			left: 40px;
 			right: 40px;
-			flex-wrap: wrap;
 			padding: 12px 12px 12px 24px;
+			border-bottom: 0;
 		}
 
 		.logo {
@@ -156,6 +195,13 @@ import { site, units } from '../data/site';
 			align-items: center;
 			font-size: 15px;
 			white-space: nowrap;
+		}
+
+		/* The unit page you're on */
+		.desktop-nav .current {
+			text-decoration: underline;
+			text-underline-offset: 6px;
+			text-decoration-color: var(--color-green);
 		}
 
 		.divider {
@@ -210,6 +256,10 @@ import { site, units } from '../data/site';
 	}
 
 	.mobile-unit-link {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
 		font-family: var(--font-serif);
 		font-size: 34px;
 		padding: 12px 0;
@@ -218,6 +268,12 @@ import { site, units } from '../data/site';
 
 	.mobile-unit-link:last-of-type {
 		border-bottom: 1px solid var(--color-line);
+	}
+
+	.viewing {
+		font-family: var(--font-sans);
+		font-size: 13px;
+		color: var(--color-green-label);
 	}
 
 	.mobile-small-links {

@@ -1,0 +1,349 @@
+---
+/*
+  Photo gallery for a unit page.
+  - Desktop: one large photo plus four tiles. If there are more than 5 photos,
+    the last tile says "Show all N photos".
+  - Mobile: the same list becomes a swipeable row with a "1 / N" counter.
+  - Clicking or tapping any photo opens the lightbox (a full-screen viewer).
+  Missing photos show as striped placeholders and are never in the lightbox.
+*/
+import { Picture, getImage } from 'astro:assets';
+import type { Unit } from '../data/units';
+
+interface Props {
+	photos: Unit['photos'];
+	missingPhotos?: string[];
+}
+
+const { photos, missingPhotos = [] } = Astro.props;
+
+// Real photos first, then placeholders
+const items = [
+	...photos.map((p, index) => ({ kind: 'photo' as const, ...p, index })),
+	...missingPhotos.map((label) => ({ kind: 'missing' as const, label })),
+];
+
+// Desktop shows the first 5 items. "Show all" goes on the last real photo among them.
+const DESKTOP_COUNT = 5;
+const showAllIndex =
+	photos.length > DESKTOP_COUNT ? Math.min(photos.length, DESKTOP_COUNT) - 1 : -1;
+
+// Image sizes to generate: 400px and 800px, but never larger than the photo itself
+const widthsFor = (width: number) =>
+	[...new Set([400, 800, width])].filter((w) => w <= width).sort((a, b) => a - b);
+
+// Larger versions for the lightbox (the photos are at most 1024px wide)
+const lightboxPhotos = await Promise.all(
+	photos.map(async (p) => {
+		const image = await getImage({ src: p.src, width: Math.min(p.src.width, 1600), format: 'webp' });
+		return { src: image.src, alt: p.alt };
+	}),
+);
+---
+
+<div class="gallery" data-gallery>
+	<div class="gallery-track" data-gallery-track>
+		{
+			items.map((item, i) => (
+				<div
+					class:list={[
+						'tile',
+						{ 'tile--main': i === 0, 'tile--extra': i >= DESKTOP_COUNT },
+					]}
+				>
+					{item.kind === 'photo' ? (
+						<button
+							type="button"
+							class="tile-button"
+							data-photo-index={item.index}
+							aria-label={`Open photo ${item.index + 1} of ${photos.length}: ${item.alt}`}
+						>
+							<Picture
+								src={item.src}
+								alt={item.alt}
+								formats={['avif', 'webp']}
+								widths={widthsFor(item.src.width)}
+								sizes={i === 0 ? '(max-width: 900px) 100vw, 640px' : '(max-width: 900px) 100vw, 320px'}
+								loading={i === 0 ? 'eager' : 'lazy'}
+								fetchpriority={i === 0 ? 'high' : undefined}
+							/>
+							{item.index === showAllIndex && (
+								<span class="show-all">Show all {photos.length} photos</span>
+							)}
+						</button>
+					) : (
+						<div class="tile-missing">{item.label}</div>
+					)}
+				</div>
+			))
+		}
+	</div>
+	<span class="counter" aria-hidden="true" data-gallery-counter>1 / {items.length}</span>
+</div>
+
+<!-- Lightbox: a full-screen photo viewer. Only real photos, never placeholders. -->
+<dialog class="lightbox" aria-label="Photo viewer" data-lightbox={JSON.stringify(lightboxPhotos)}>
+	<img class="lightbox-image" alt="" data-lightbox-image />
+	<button type="button" class="lightbox-arrow lightbox-prev" aria-label="Previous photo" data-lightbox-prev>←</button>
+	<button type="button" class="lightbox-arrow lightbox-next" aria-label="Next photo" data-lightbox-next>→</button>
+	<button type="button" class="lightbox-close" data-lightbox-close autofocus>Close</button>
+	<span class="lightbox-counter" data-lightbox-counter></span>
+</dialog>
+
+<script>
+	const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+	const dialog = document.querySelector<HTMLDialogElement>('dialog[data-lightbox]');
+
+	if (gallery && dialog) {
+		// ----- Mobile carousel: keep the "1 / N" counter in step with swiping -----
+		const track = gallery.querySelector<HTMLElement>('[data-gallery-track]')!;
+		const counter = gallery.querySelector<HTMLElement>('[data-gallery-counter]')!;
+		const total = track.children.length;
+		track.addEventListener(
+			'scroll',
+			() => {
+				if (!track.clientWidth) return;
+				const position = Math.round(track.scrollLeft / track.clientWidth) + 1;
+				counter.textContent = `${Math.min(position, total)} / ${total}`;
+			},
+			{ passive: true },
+		);
+
+		// ----- Lightbox -----
+		const photos: { src: string; alt: string }[] = JSON.parse(dialog.dataset.lightbox!);
+		const image = dialog.querySelector<HTMLImageElement>('[data-lightbox-image]')!;
+		const position = dialog.querySelector<HTMLElement>('[data-lightbox-counter]')!;
+		let current = 0;
+		let opener: HTMLElement | null = null;
+
+		function show(index: number) {
+			current = (index + photos.length) % photos.length; // wrap around at both ends
+			image.src = photos[current].src;
+			image.alt = photos[current].alt;
+			position.textContent = `${current + 1} / ${photos.length}`;
+		}
+
+		gallery.querySelectorAll<HTMLButtonElement>('[data-photo-index]').forEach((button) => {
+			button.addEventListener('click', () => {
+				opener = button;
+				show(Number(button.dataset.photoIndex));
+				dialog.showModal();
+				document.body.style.overflow = 'hidden'; // stop the page scrolling behind it
+			});
+		});
+
+		dialog.querySelector('[data-lightbox-prev]')!.addEventListener('click', () => show(current - 1));
+		dialog.querySelector('[data-lightbox-next]')!.addEventListener('click', () => show(current + 1));
+		dialog.querySelector('[data-lightbox-close]')!.addEventListener('click', () => dialog.close());
+
+		// Clicking the dark background closes it; clicking the photo does not
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+
+		// ← and → step through photos (Esc closes automatically, since it's a <dialog>)
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowLeft') show(current - 1);
+			if (event.key === 'ArrowRight') show(current + 1);
+		});
+
+		// When it closes, unlock scrolling and put focus back on the photo that opened it
+		dialog.addEventListener('close', () => {
+			document.body.style.overflow = '';
+			opener?.focus();
+		});
+	}
+</script>
+
+<style>
+	.gallery {
+		position: relative;
+	}
+
+	.tile {
+		position: relative;
+		min-width: 0;
+	}
+
+	.tile-button {
+		display: block;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	.tile-button :global(picture),
+	.tile-button :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* Striped box for a photo that hasn't been supplied yet */
+	.tile-missing {
+		width: 100%;
+		height: 100%;
+		background: repeating-linear-gradient(45deg, #e6e1d6 0 10px, #ddd7ca 10px 20px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 12px;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--color-subtle);
+	}
+
+	/* Cream label chip used for "Show all" and the mobile counter */
+	.show-all,
+	.counter {
+		position: absolute;
+		right: 12px;
+		bottom: 12px;
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.show-all {
+		padding: 9px 14px;
+	}
+
+	.counter {
+		padding: 6px 10px;
+		pointer-events: none;
+	}
+
+	/* Desktop: big photo on the left, four tiles on the right */
+	@media (min-width: 901px) {
+		.gallery-track {
+			padding: 0 var(--gutter);
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: 240px 240px;
+			gap: 8px;
+		}
+
+		.tile--main {
+			grid-row: span 2;
+		}
+
+		.tile--extra,
+		.counter {
+			display: none;
+		}
+	}
+
+	/* Mobile: a full-width row you swipe through, one photo at a time */
+	@media (max-width: 900px) {
+		.gallery-track {
+			display: flex;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+		}
+
+		.gallery-track::-webkit-scrollbar {
+			display: none;
+		}
+
+		.tile {
+			flex: 0 0 100%;
+			aspect-ratio: 4 / 3;
+			scroll-snap-align: start;
+		}
+
+		.tile-missing {
+			padding: 24px;
+		}
+
+		.show-all {
+			display: none;
+		}
+	}
+
+	/* ---------- Lightbox ---------- */
+
+	.lightbox {
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		border: 0;
+		padding: 64px clamp(12px, 6vw, 72px);
+		background: rgba(20, 22, 18, 0.94);
+		overflow: hidden;
+	}
+
+	.lightbox[open] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.lightbox::backdrop {
+		background: transparent;
+	}
+
+	.lightbox-image {
+		display: block;
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+	}
+
+	.lightbox-arrow,
+	.lightbox-close {
+		position: absolute;
+		border: 0;
+		background: var(--color-bg);
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.lightbox-arrow {
+		top: 50%;
+		transform: translateY(-50%);
+		width: 48px;
+		height: 48px;
+		font-size: 20px;
+	}
+
+	.lightbox-prev {
+		left: 16px;
+	}
+
+	.lightbox-next {
+		right: 16px;
+	}
+
+	.lightbox-close {
+		right: 16px;
+		top: 16px;
+		height: 44px;
+		padding: 0 16px;
+		font-family: var(--font-sans);
+		font-size: 15px;
+	}
+
+	.lightbox-arrow:hover,
+	.lightbox-close:hover {
+		opacity: 0.75;
+	}
+
+	.lightbox-counter {
+		position: absolute;
+		left: 50%;
+		bottom: 18px;
+		transform: translateX(-50%);
+		color: var(--color-on-green-muted);
+		font-size: 14px;
+	}
+</style>

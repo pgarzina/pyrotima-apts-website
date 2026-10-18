@@ -1,14 +1,17 @@
 ---
 /*
   Homepage. Sections from top to bottom:
-  hero → units → guest ratings → booking → location → nearby → good to know → footer
+  hero → units → guest ratings → booking → good to know → location → nearby → contact → footer
   Text comes from src/data/site.ts; photos from src/assets/.
 */
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
 import Missing from '../components/Missing.astro';
 import { site, units, ratings, ratingNote, listings, nearby, goodToKnow } from '../data/site';
+import { units as unitPages, unitUrl } from '../data/units';
 
 import streetView from '../assets/street-view.jpg';
 import room from '../assets/room.jpg';
@@ -16,6 +19,8 @@ import studio from '../assets/studio.jpg';
 import twoBedroom from '../assets/two-bedroom-living.jpg';
 
 const unitImages = { room, studio, twoBedroom };
+// "View the room →", "View the studio →", "View the apartment →"
+const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug === slug)!.short} →`;
 ---
 
 <BaseLayout
@@ -23,7 +28,7 @@ const unitImages = { room, studio, twoBedroom };
 	description="A room, a studio and a two-bedroom apartment in Zadar’s Old Town, a few steps from the Duke’s Palace. Free WiFi and air-conditioning."
 >
 	<div class="page">
-		<Header />
+		<Header overlay />
 
 		<main>
 			<!-- ========== Hero ========== -->
@@ -61,7 +66,11 @@ const unitImages = { room, studio, twoBedroom };
 				</div>
 				{
 					units.map((unit, index) => (
-						<article id={unit.id} class:list={['unit', { 'unit--flipped': index % 2 === 1 }]}>
+						<a
+							href={unitUrl(unit.id)}
+							id={unit.id}
+							class:list={['unit', { 'unit--flipped': index % 2 === 1 }]}
+						>
 							<Image
 								src={unitImages[unit.image]}
 								alt={unit.imageAlt}
@@ -74,9 +83,9 @@ const unitImages = { room, studio, twoBedroom };
 								<h3>{unit.name}</h3>
 								<span class="unit-facts">{unit.facts}</span>
 								<p>{unit.description}</p>
-								<Missing>Unit page · not built yet</Missing>
+								<span class="unit-link">{viewLabel(unit.id)}</span>
 							</div>
-						</article>
+						</a>
 					))
 				}
 			</section>
@@ -146,6 +155,23 @@ const unitImages = { room, studio, twoBedroom };
 				</div>
 			</section>
 
+			<!-- ========== Good to know ========== -->
+			<section class="good-to-know" aria-labelledby="gtk-title">
+				<div class="gtk-top">
+					<h2 id="gtk-title" class="section-title--small">Good to know</h2>
+					<Missing>Please confirm · from an AI overview</Missing>
+				</div>
+				<dl class="facts">
+					{
+						goodToKnow.map((item) => (
+							<div class="fact">
+								<dt>{item.label}</dt>
+								<dd>{item.value}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</section>
 			<!-- ========== Location ========== -->
 			<section id="location" class="section location" aria-labelledby="location-title">
 				<div class="stack-24">
@@ -197,34 +223,11 @@ const unitImages = { room, studio, twoBedroom };
 				</div>
 			</section>
 
-			<!-- ========== Good to know ========== -->
-			<section class="good-to-know" aria-labelledby="gtk-title">
-				<div class="gtk-top">
-					<h2 id="gtk-title" class="section-title--small">Good to know</h2>
-					<Missing>Please confirm · from an AI overview</Missing>
-				</div>
-				<dl class="facts">
-					{
-						goodToKnow.map((item) => (
-							<div class="fact">
-								<dt>{item.label}</dt>
-								<dd>{item.value}</dd>
-							</div>
-						))
-					}
-				</dl>
-			</section>
+			<!-- ========== Contact ========== -->
+			<Contact spaceBelow />
 		</main>
 
-		<!-- ========== Footer / contact ========== -->
-		<footer id="contact" class="footer">
-			<span class="footer-name">{site.name}</span>
-			<div class="footer-details">
-				<span>{site.address.short}</span>
-				{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Missing>Phone</Missing>}
-				{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Missing>Email</Missing>}
-			</div>
-		</footer>
+		<Footer />
 	</div>
 
 	<!-- Mobile only: "Book your stay" bar fixed to the bottom of the screen -->
@@ -389,6 +392,12 @@ const unitImages = { room, studio, twoBedroom };
 		font-size: 14px;
 		font-weight: 500;
 		color: var(--color-green-label);
+	}
+
+	.unit-link {
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--color-green);
 	}
 
 	.unit-card p {
@@ -682,7 +691,7 @@ const unitImages = { room, studio, twoBedroom };
 	/* ---------- Good to know ---------- */
 
 	.good-to-know {
-		margin: clamp(64px, 8vw, 96px) var(--gutter) clamp(48px, 6vw, 72px);
+		margin: var(--section-gap) var(--gutter) 0;
 		padding: 40px 0 0;
 		border-top: 1px solid var(--color-line);
 		display: flex;
@@ -717,33 +726,6 @@ const unitImages = { room, studio, twoBedroom };
 	.fact dd {
 		margin: 0;
 		font-size: 18px;
-	}
-
-	/* ---------- Footer ---------- */
-
-	.footer {
-		border-top: 1px solid var(--color-line);
-		margin: 0 var(--gutter);
-		padding: 44px 0 56px;
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 24px 40px;
-		font-size: 14px;
-		color: var(--color-muted);
-	}
-
-	.footer-name {
-		font-family: var(--font-serif);
-		font-size: 24px;
-		color: var(--color-ink);
-	}
-
-	.footer-details {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 16px 48px;
 	}
 
 	/* ---------- Mobile booking bar ---------- */
