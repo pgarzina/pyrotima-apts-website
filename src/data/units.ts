@@ -241,7 +241,6 @@ export const units: Unit[] = [
 export const unitUrl = (slug: UnitSlug) => `/units/${slug}/`;
 
 // "Good to know" — the same on every unit page.
-// TO CONFIRM: check-in, check-out and pets came from an AI-generated overview.
 export const unitPolicies = [
 	{ label: 'Check-in', value: '2:00 pm – midnight' },
 	{ label: 'Check-out', value: 'By 10:00 am' },

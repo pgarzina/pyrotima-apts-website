@@ -1,0 +1,34 @@
+---
+/*
+  Google Maps embed showing the Pyrotima Apartments listing, used in the
+  Location sections. It only loads when it's about to scroll into view
+  (loading="lazy"). The listing ID comes from src/data/site.ts.
+*/
+import { site } from '../data/site';
+
+interface Props {
+	// Shape of the map box, e.g. '4 / 3' (homepage) or '16 / 9' (unit pages)
+	ratio: string;
+}
+
+const { ratio } = Astro.props;
+---
+
+<iframe
+	class="map"
+	style={`aspect-ratio: ${ratio}`}
+	src={`https://www.google.com/maps?cid=${site.address.mapsCid}&output=embed`}
+	title={`Map showing ${site.address.street}, ${site.address.city}`}
+	loading="lazy"
+	referrerpolicy="no-referrer-when-downgrade"
+	allowfullscreen></iframe>
+
+<style>
+	.map {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 0;
+		background: #e6e1d6; /* shows while the map loads */
+	}
+</style>

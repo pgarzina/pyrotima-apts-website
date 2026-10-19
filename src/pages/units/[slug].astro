@@ -14,6 +14,7 @@ import Contact from '../../components/Contact.astro';
 import Missing from '../../components/Missing.astro';
 import UnitGallery from '../../components/UnitGallery.astro';
 import RentlioWidget from '../../components/RentlioWidget.astro';
+import Map from '../../components/Map.astro';
 import { site } from '../../data/site';
 import {
 	units,
@@ -116,7 +117,6 @@ const otherUnits = units.filter((u) => u.slug !== unit.slug);
 								))
 							}
 						</dl>
-						<Missing>Confirm · check-in, check-out and pets from Gemini overview</Missing>
 					</section>
 				</div>
 
@@ -145,10 +145,7 @@ const otherUnits = units.filter((u) => u.slug !== unit.slug);
 						Open in Google Maps →
 					</a>
 				</div>
-				<!-- PLACEHOLDER: later a lazy-loaded Google Maps embed or a static map image -->
-				<div class="striped-placeholder map-placeholder">
-					<span>Map embed · {site.address.street}</span>
-				</div>
+				<Map ratio="16 / 9" />
 			</section>
 
 			<!-- ========== Contact ========== -->
@@ -453,10 +450,6 @@ const otherUnits = units.filter((u) => u.slug !== unit.slug);
 		font-size: 16px;
 		line-height: 1.6;
 		color: var(--color-muted);
-	}
-
-	.map-placeholder {
-		aspect-ratio: 16 / 9;
 	}
 
 	/* ---------- Other units ---------- */

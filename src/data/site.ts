@@ -14,7 +14,10 @@ export const site = {
 		street: 'Done Ive Prodana 12',
 		city: 'Zadar, Croatia',
 		short: 'Done Ive Prodana 12, Zadar',
-		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Done+Ive+Prodana+12+Zadar',
+		// The Pyrotima Apartments listing on Google Maps, used by the embedded
+		// map and the "Open in Google Maps" links
+		mapsCid: '1542722059888687924',
+		mapsUrl: 'https://www.google.com/maps?cid=1542722059888687924',
 	},
 	// `phone` is how the number is shown; `phoneLink` is the international
 	// version that phones dial when someone taps it
@@ -138,7 +141,7 @@ export const nearby = [
 	},
 ];
 
-// TO CONFIRM: these came from an AI-generated overview in the design, not from you
+// "Good to know" on the homepage
 export const goodToKnow = [
 	{ label: 'Check-in', value: '2:00 pm – midnight' },
 	{ label: 'Check-out', value: 'By 10:00 am' },
