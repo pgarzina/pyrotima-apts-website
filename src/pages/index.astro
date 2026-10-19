@@ -10,15 +10,25 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import Missing from '../components/Missing.astro';
-import { site, units, ratings, ratingNote, listings, nearby, goodToKnow } from '../data/site';
+import { site, units, ratings, listings, nearby, goodToKnow } from '../data/site';
 import { units as unitPages, unitUrl } from '../data/units';
 
 import streetView from '../assets/street-view.jpg';
 import room from '../assets/room.jpg';
 import studio from '../assets/studio.jpg';
 import twoBedroom from '../assets/two-bedroom-living.jpg';
+import google from '../assets/logos/google.svg';
+import booking from '../assets/logos/booking.svg';
+import expedia from '../assets/logos/expedia.svg';
+import airbnb from '../assets/logos/airbnb.svg';
 
 const unitImages = { room, studio, twoBedroom };
+const logos = { google, booking, expedia, airbnb };
+
+// Google stars: how full each of the 5 stars is, in % (4.6 → 100,100,100,100,60)
+const starFills = (score: string) =>
+	[0, 1, 2, 3, 4].map((i) => Math.round(Math.min(Math.max(Number(score) - i, 0), 1) * 100));
+const starPath = 'M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z';
 // "View the room →", "View the studio →", "View the apartment →"
 const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug === slug)!.short} →`;
 ---
@@ -100,43 +110,59 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 				<div class="ratings">
 					{
 						ratings.map((r) => (
-							<div class="rating">
+							<a class={`rating rating--${r.site}`} href={r.url} target="_blank" rel="noopener">
+								<img class="logo" src={logos[r.site].src} width="180" height="72" alt="" />
 								<div class="rating-score">
-									<span class="score">{r.score}</span>
-									<span class="out-of">/ {r.outOf}</span>
+									{r.site === 'google' ? (
+										<>
+											<span class="score">{r.score}</span>
+											<span class="stars-wrap">
+												<span class="stars" aria-hidden="true">
+													{starFills(r.score).map((fill, i) => (
+														<svg width="20" height="20" viewBox="0 0 20 20">
+															<defs>
+																<linearGradient id={`star-${i}`}>
+																	<stop offset={`${fill}%`} stop-color="#FBBC04" />
+																	<stop offset={`${fill}%`} stop-color="#dadce0" />
+																</linearGradient>
+															</defs>
+															<path d={starPath} fill={`url(#star-${i})`} />
+														</svg>
+													))}
+												</span>
+												<span class="out-of">out of {r.outOf}</span>
+											</span>
+										</>
+									) : (
+										<>
+											<span class="score-badge">{r.score}</span>
+											<span class="out-of">out of {r.outOf}</span>
+										</>
+									)}
 								</div>
-								<span class="rating-label">{r.label}</span>
-								<span class="rating-source">{r.source}</span>
-							</div>
+								<div class="rating-text">
+									<span class="rating-label">{r.label}</span>
+									<span class="rating-source">{r.source}</span>
+								</div>
+								<span class="rating-link">{r.linkText}</span>
+							</a>
 						))
 					}
 				</div>
 
-				<p class="body-text">{ratingNote}</p>
-
-				<div class="stack-16">
-					<span class="find-us">You can also find us on</span>
+				<div class="also-listed">
+					<span class="find-us">Also listed on</span>
 					<div class="listings">
 						{
-							listings.map((l) =>
-								l.url ? (
-									<a class="listing" href={l.url} target="_blank" rel="noopener">
-										<span class="listing-name">
-											<strong>{l.site}</strong>
-											<span>{l.detail}</span>
-										</span>
-										<span class="listing-link">View listing →</span>
-									</a>
-								) : (
-									<div class="listing">
-										<span class="listing-name">
-											<strong>{l.site}</strong>
-											<span>{l.detail}</span>
-										</span>
-										<Missing>Link needed</Missing>
-									</div>
-								),
-							)
+							listings.map((l) => (
+								<a class={`listing listing--${l.site}`} href={l.url} target="_blank" rel="noopener">
+									<span class="listing-name">
+										<img class="logo" src={logos[l.site].src} width="180" height="72" alt={l.name} />
+										<span>{l.detail}</span>
+									</span>
+									<span class="listing-link">View listing →</span>
+								</a>
+							))
 						}
 					</div>
 				</div>
@@ -247,14 +273,12 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 	/* Small helpers for vertical spacing */
 	.stack-8,
 	.stack-12,
-	.stack-16,
 	.stack-24 {
 		display: flex;
 		flex-direction: column;
 	}
 	.stack-8 { gap: 8px; }
 	.stack-12 { gap: 12px; }
-	.stack-16 { gap: 16px; }
 	.stack-24 { gap: 24px; }
 
 	.section {
@@ -478,84 +502,156 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 	.ratings-section {
 		display: flex;
 		flex-direction: column;
-		gap: 48px;
+		gap: 40px;
 	}
+
+	/* Brand colours for each site's card (from the sites' own branding) */
+	.rating--google { --brand: #4285f4; --brand-link: #1a73e8; }
+	.rating--booking { --brand: #003580; --brand-link: #006ce4; }
+	.listing--expedia { --brand: #fddb32; }
+	.listing--airbnb { --brand: #ff385c; }
 
 	.ratings {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-		gap: 32px;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: 16px;
 	}
 
 	.rating {
+		background: #fff;
+		border-top: 4px solid var(--brand);
+		padding: 28px;
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
-		border-top: 1px solid var(--color-line);
-		padding-top: 20px;
+		gap: 24px;
+	}
+
+	/* Logos sit in a 180 × 72 box, scaled to fit without stretching */
+	.logo {
+		flex: none;
+		width: 180px;
+		max-width: 100%;
+		height: 72px;
+		object-fit: contain;
+		object-position: left center;
 	}
 
 	.rating-score {
 		display: flex;
-		align-items: baseline;
-		gap: 8px;
+		align-items: center;
+		gap: 14px;
 	}
 
 	.score {
-		font-family: var(--font-serif);
-		font-size: clamp(52px, 6vw, 64px);
+		font-size: 56px;
 		line-height: 1;
-		color: var(--color-green);
+		font-weight: 500;
 	}
 
-	.out-of,
+	.stars-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.stars {
+		display: flex;
+		gap: 2px;
+	}
+
+	/* Booking.com-style score: blue square with a flat bottom-left corner */
+	.score-badge {
+		background: var(--brand);
+		color: #fff;
+		font-size: 28px;
+		font-weight: 600;
+		min-width: 64px;
+		height: 64px;
+		padding: 0 10px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 8px 8px 8px 0;
+	}
+
+	.out-of {
+		font-size: 15px;
+		color: var(--color-subtle);
+		white-space: nowrap;
+	}
+
+	.rating-text {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.rating-label {
+		font-size: 17px;
+		font-weight: 500;
+	}
+
 	.rating-source {
+		font-size: 14px;
 		color: var(--color-subtle);
 	}
 
-	.out-of { font-size: 15px; }
-	.rating-label { font-size: 16px; }
-	.rating-source { font-size: 14px; }
+	.rating-link {
+		margin-top: auto;
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--brand-link);
+	}
+
+	.also-listed {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
 
 	.find-us {
 		font-size: 15px;
 		color: var(--color-muted);
 	}
 
+	/* Two columns on wide screens (four rows fit as 2 × 2), one on phones */
 	.listings {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
 		gap: 16px;
 	}
 
 	.listing {
+		background: #fff;
+		border-left: 4px solid var(--brand);
+		padding: 18px 24px;
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: center;
 		gap: 16px;
-		border: 1px solid var(--color-line);
-		padding: 18px 24px;
 	}
 
 	.listing-name {
 		display: flex;
-		flex-direction: column;
-		gap: 2px;
+		align-items: center;
+		gap: 20px;
+		min-width: 0;
+		font-size: 15px;
+		color: var(--color-muted);
 	}
 
-	.listing-name strong {
-		font-size: 17px;
-		font-weight: 500;
-	}
-
-	.listing-name span {
-		font-size: 14px;
-		color: var(--color-subtle);
+	/* A little shorter than the rating logos, so the square-ish Airbnb logo
+	   doesn't look much bigger than the long Expedia one */
+	.listing .logo {
+		width: 150px;
+		height: 48px;
 	}
 
 	.listing-link {
-		font-size: 14px;
-		color: var(--color-green);
+		font-size: 15px;
+		font-weight: 500;
+		color: #191e3b;
 		white-space: nowrap;
 	}
 

@@ -34,6 +34,7 @@ export type Unit = {
 	short: string; // used in "About the {short}"
 	rating: string; // Booking.com score
 	bookingUrl: string; // Booking.com listing
+	airbnbUrl: string; // Airbnb listing
 	facts: string[];
 	line: string; // one-line summary for "Other units" cards
 	about: string[]; // paragraphs
@@ -53,6 +54,7 @@ export const units: Unit[] = [
 		short: 'room',
 		rating: '8.6',
 		bookingUrl: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
+		airbnbUrl: 'https://www.airbnb.com/rooms/35312861',
 		facts: ['Up to 2 guests', 'Queen-size bed', 'Private bathroom'],
 		line: 'Queen-size bed, private bathroom, small fridge and kettle.',
 		about: [
@@ -91,6 +93,7 @@ export const units: Unit[] = [
 		short: 'studio',
 		rating: '8.6',
 		bookingUrl: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
+		airbnbUrl: 'https://www.airbnb.com/rooms/35759231',
 		facts: ['Up to 2 guests', 'Queen-size bed', 'Kitchen', 'Private bathroom'],
 		line: 'Queen-size bed, own kitchen with breakfast bar, private bathroom.',
 		about: [
@@ -118,6 +121,7 @@ export const units: Unit[] = [
 		short: 'apartment',
 		rating: '9.3',
 		bookingUrl: 'https://www.booking.com/hotel/hr/pyrotima-apartments.html',
+		airbnbUrl: 'https://www.airbnb.com/rooms/35799330',
 		facts: ['Up to 4 guests', 'Two bedrooms', 'Living room', 'Kitchen'],
 		line: 'Two bedrooms, living room with sofa bed, dining area and kitchen.',
 		about: [

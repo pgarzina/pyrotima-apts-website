@@ -5,6 +5,7 @@
   Anything set to `null` is MISSING: the page shows a yellow
   "missing" tag in its place until you fill it in.
 */
+import { units as unitPages } from './units';
 
 export const site = {
 	name: 'Pyrotima Apartments',
@@ -53,36 +54,49 @@ export const units = [
 	},
 ] as const;
 
+// "What guests have said" cards. `site` picks the logo and colours
+// (Google shows stars; Booking.com shows its blue score badge).
 export const ratings = [
-	{ score: '4.6', outOf: '5', label: 'Pyrotima Apartments', source: 'Google · 35 reviews' },
-	{ score: '9.3', outOf: '10', label: 'Two-Bedroom Apartment', source: 'Booking.com' },
-	{ score: '8.6', outOf: '10', label: 'Studio', source: 'Booking.com' },
-	{ score: '8.6', outOf: '10', label: 'Room', source: 'Booking.com' },
-];
+	{
+		site: 'google',
+		score: '4.6',
+		outOf: '5',
+		label: 'Pyrotima Apartments',
+		source: '35 reviews on Google',
+		url: 'https://www.google.com/maps/place/Pyrotima+Apartments/data=!4m2!3m1!1s0x4761fb56dad355e9:0x1568d98a2ed2fb34',
+		linkText: 'Read Google reviews →',
+	},
+	{
+		site: 'booking',
+		score: '9.3',
+		outOf: '10',
+		label: 'Two-Bedroom Apartment',
+		source: 'Booking.com guest score',
+		url: 'https://www.booking.com/hotel/hr/pyrotima-apartments.html',
+		linkText: 'View on Booking.com →',
+	},
+	{
+		site: 'booking',
+		score: '8.6',
+		outOf: '10',
+		label: 'Studio and Room',
+		source: 'Booking.com guest score · couples rated the location 9.7',
+		url: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
+		linkText: 'View on Booking.com →',
+	},
+] as const;
 
-export const ratingNote =
-	'Couples rated the location of the Studio and Room 9.7 for a two-person trip on Booking.com.';
-
-// `url: null` = link not supplied yet
+// "Also listed on" rows under the ratings. `site` picks the logo.
 export const listings = [
 	{
-		site: 'Booking.com',
-		detail: 'Two-Bedroom Apartment',
-		url: 'https://www.booking.com/hotel/hr/pyrotima-apartments.html',
-	},
-	{
-		site: 'Booking.com',
-		detail: 'Studio and Room',
-		url: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
-	},
-	{
-		site: 'Expedia',
+		site: 'expedia',
+		name: 'Expedia',
 		detail: 'All three units',
 		url: 'https://www.expedia.com/Zadar-Hotels-Pyrotima-Apartments.h38536339.Hotel-Information',
 	},
-	{ site: 'Google', detail: 'Reviews', url: null }, // MISSING: Google reviews link
-	{ site: 'Airbnb', detail: 'Listing', url: null }, // MISSING: Airbnb listing link
-] as { site: string; detail: string; url: string | null }[];
+	// One Airbnb listing per unit (links live in src/data/units.ts)
+	...unitPages.map((unit) => ({ site: 'airbnb', name: 'Airbnb', detail: unit.name, url: unit.airbnbUrl })),
+] as { site: 'expedia' | 'airbnb'; name: string; detail: string; url: string }[];
 
 export const nearby = [
 	{
