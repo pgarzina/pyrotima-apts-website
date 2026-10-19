@@ -20,7 +20,7 @@ const methods = [
 		label: 'Phone',
 		value: site.phone,
 		placeholder: '[+385 phone number]',
-		href: site.phone ? `tel:${site.phone.replace(/\s/g, '')}` : null,
+		href: site.phone ? `tel:${site.phoneLink}` : null,
 		action: 'Call us →',
 	},
 	{
@@ -50,7 +50,9 @@ const methods = [
 				<div class="method">
 					<span class="method-label">{method.label}</span>
 					{method.value ? (
-						<span class="method-value">{method.value}</span>
+						<a class="method-value" href={method.href}>
+							{method.value}
+						</a>
 					) : (
 						<span class="method-placeholder">{method.placeholder}</span>
 					)}
@@ -121,10 +123,11 @@ const methods = [
 		color: var(--color-subtle);
 	}
 
-	/* Real phone number / email address */
+	/* Real phone number / email address (also a link) */
 	.method-value {
+		align-self: flex-start;
 		font-family: var(--font-serif);
-		font-size: 28px;
+		font-size: clamp(26px, 3vw, 32px);
 		line-height: 1.2;
 		overflow-wrap: anywhere;
 	}

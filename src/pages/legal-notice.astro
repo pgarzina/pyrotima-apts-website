@@ -1,0 +1,75 @@
+---
+/*
+  Legal notice (/legal-notice/). The text lives in src/data/legal.ts.
+*/
+import LegalPage from '../components/LegalPage.astro';
+import TemplateText from '../components/TemplateText.astro';
+import { legalDetails, legalText } from '../data/legal';
+---
+
+<LegalPage
+	current="legal"
+	title="Legal notice · Pyrotima Apartments"
+	description="Operator and registration details for Pyrotima Apartments, Zadar."
+>
+	<div class="legal-content">
+		<h1>Legal notice</h1>
+
+		<dl class="details">
+			{
+				legalDetails.map((row) => (
+					<div class="detail">
+						<dt>{row.label}</dt>
+						<dd>
+							<TemplateText text={row.value} />
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		{
+			legalText.map((section) => (
+				<section class="legal-section">
+					<h2>{section.heading}</h2>
+					{section.paragraphs.map((text) => (
+						<p>
+							<TemplateText text={text} />
+						</p>
+					))}
+				</section>
+			))
+		}
+	</div>
+</LegalPage>
+
+<style>
+	/* Same look as "Good to know": small uppercase label above each value */
+	.details {
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+		gap: 24px 40px;
+	}
+
+	.detail {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		border-top: 1px solid var(--color-line);
+		padding-top: 12px;
+	}
+
+	dt {
+		font-size: 13px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-subtle);
+	}
+
+	dd {
+		margin: 0;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+</style>

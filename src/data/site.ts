@@ -16,9 +16,11 @@ export const site = {
 		short: 'Done Ive Prodana 12, Zadar',
 		mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Done+Ive+Prodana+12+Zadar',
 	},
-	// MISSING: add your phone number and email, e.g. '+385 91 234 5678'
-	phone: null as string | null,
-	email: null as string | null,
+	// `phone` is how the number is shown; `phoneLink` is the international
+	// version that phones dial when someone taps it
+	phone: '092 423 7328' as string | null,
+	phoneLink: '+385924237328',
+	email: 'info@pyrotima.hr' as string | null,
 };
 
 export const units = [
@@ -38,7 +40,7 @@ export const units = [
 		name: 'Studio',
 		facts: 'Up to 2 guests · Queen-size bed · Kitchen',
 		description:
-			'A bright studio with a queen-size bed, its own kitchen with a breakfast bar, and a private bathroom. Air-conditioning, free WiFi and a flat-screen TV.',
+			'A bright studio with a queen-size bed, its own kitchen and a private bathroom. Air-conditioning, free WiFi and a flat-screen TV.',
 		image: 'studio',
 		imageAlt: 'Studio with queen-size bed',
 	},

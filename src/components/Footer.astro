@@ -3,6 +3,7 @@
   Site footer, shared by every page. (The "Contact" link jumps to the
   Contact section above it, not here.)
   Its side margin follows the page's --gutter, so it lines up with the content above.
+  The small row at the bottom links to the privacy policy and legal notice.
 */
 import Missing from './Missing.astro';
 import { site } from '../data/site';
@@ -12,9 +13,13 @@ import { site } from '../data/site';
 	<span class="footer-name">{site.name}</span>
 	<div class="footer-details">
 		<span>{site.address.short}</span>
-		{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Missing>Phone</Missing>}
+		{site.phone ? <a href={`tel:${site.phoneLink}`}>{site.phone}</a> : <Missing>Phone</Missing>}
 		{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Missing>Email</Missing>}
 	</div>
+	<nav class="footer-legal" aria-label="Legal">
+		<a href="/privacy/">Privacy policy</a>
+		<a href="/legal-notice/">Legal notice</a>
+	</nav>
 </footer>
 
 <style>
@@ -41,5 +46,15 @@ import { site } from '../data/site';
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 16px 48px;
+	}
+
+	/* Own line under the name and details */
+	.footer-legal {
+		flex-basis: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24px;
+		font-size: 13px;
+		color: var(--color-subtle);
 	}
 </style>

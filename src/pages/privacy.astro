@@ -1,0 +1,47 @@
+---
+/*
+  Privacy policy (/privacy/). The text lives in src/data/legal.ts.
+*/
+import LegalPage from '../components/LegalPage.astro';
+import TemplateText from '../components/TemplateText.astro';
+import { privacy, privacyUpdated } from '../data/legal';
+---
+
+<LegalPage
+	current="privacy"
+	title="Privacy policy · Pyrotima Apartments"
+	description="How Pyrotima Apartments in Zadar collects and uses your personal data."
+>
+	<div class="legal-content">
+		<div class="title-block">
+			<h1>Privacy policy</h1>
+			<span class="updated">Last updated: <TemplateText text={privacyUpdated} /></span>
+		</div>
+
+		{
+			privacy.map((section) => (
+				<section class="legal-section">
+					<h2>{section.heading}</h2>
+					{section.paragraphs.map((text) => (
+						<p>
+							<TemplateText text={text} />
+						</p>
+					))}
+				</section>
+			))
+		}
+	</div>
+</LegalPage>
+
+<style>
+	.title-block {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.updated {
+		font-size: 14px;
+		color: var(--color-subtle);
+	}
+</style>

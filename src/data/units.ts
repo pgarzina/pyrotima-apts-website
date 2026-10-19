@@ -35,6 +35,7 @@ export type Unit = {
 	rating: string; // Booking.com score
 	bookingUrl: string; // Booking.com listing
 	airbnbUrl: string; // Airbnb listing
+	meta: string; // description for search results and social previews
 	facts: string[];
 	line: string; // one-line summary for "Other units" cards
 	about: string[]; // paragraphs
@@ -55,6 +56,7 @@ export const units: Unit[] = [
 		rating: '8.6',
 		bookingUrl: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
 		airbnbUrl: 'https://www.airbnb.com/rooms/35312861',
+		meta: 'A room with a queen-size bed and private bathroom in Zadar Old Town, for up to 2 guests. Air-conditioning, free WiFi, fridge and kettle.',
 		facts: ['Up to 2 guests', 'Queen-size bed', 'Private bathroom'],
 		line: 'Queen-size bed, private bathroom, small fridge and kettle.',
 		about: [
@@ -62,8 +64,14 @@ export const units: Unit[] = [
 			'The building has one entrance into a small lobby, and each unit has its own private entrance from there.',
 		],
 		amenities: [
-			{ title: 'Bedroom', items: ['Queen-size bed', 'Linens', 'Wardrobe'] },
-			{ title: 'Bathroom', items: ['Private bathroom', 'Shower', 'Hairdryer', 'Towels'] },
+			{
+				title: 'Bedroom',
+				items: ['Queen-size bed', 'Bed linens', 'Extra pillows and blankets', 'Wardrobe and hangers', 'Iron'],
+			},
+			{
+				title: 'Bathroom',
+				items: ['Private bathroom', 'Shower', 'Hot water', 'Hairdryer', 'Shampoo', 'Towels, soap and toilet paper'],
+			},
 			{
 				title: 'Kitchen corner',
 				items: ['Small fridge', 'Electric kettle', 'Kitchenware', 'Fold-out table and two chairs'],
@@ -71,6 +79,12 @@ export const units: Unit[] = [
 			{
 				title: 'Comfort',
 				items: ['Air-conditioning', 'Heating', 'Free WiFi', 'Flat-screen TV', 'Mosquito net'],
+			},
+			{ title: 'Family', items: ['Crib'] },
+			{ title: 'Privacy and safety', items: ['Lock on bedroom door', 'Fire extinguisher', 'First aid kit'] },
+			{
+				title: 'Arrival and stays',
+				items: ['Private entrance', 'Self check-in with lockbox', 'Long-term stays (28+ nights)'],
 			},
 		],
 		photos: [
@@ -94,24 +108,62 @@ export const units: Unit[] = [
 		rating: '8.6',
 		bookingUrl: 'https://www.booking.com/hotel/hr/piccola-pyrotima.html',
 		airbnbUrl: 'https://www.airbnb.com/rooms/35759231',
+		meta: 'A studio with a queen-size bed, own kitchen and private bathroom in Zadar Old Town, for up to 2 guests. Air-conditioning and free WiFi.',
 		facts: ['Up to 2 guests', 'Queen-size bed', 'Kitchen', 'Private bathroom'],
-		line: 'Queen-size bed, own kitchen with breakfast bar, private bathroom.',
+		line: 'Queen-size bed, own kitchen, private bathroom.',
 		about: [
-			'A bright studio with a queen-size bed, its own kitchen with a stovetop, microwave and kitchenware, and a breakfast bar to sit at. It has its own private bathroom.',
+			'A bright studio with a queen-size bed, its own kitchen with a stove, microwave and kitchenware. It has its own private bathroom.',
 			'The building has one entrance into a small lobby, and each unit has its own private entrance from there.',
 		],
 		amenities: [
-			{ title: 'Bedroom', items: ['Queen-size bed', 'Linens', 'Wardrobe'] },
-			{ title: 'Bathroom', items: ['Private bathroom', 'Shower', 'Hairdryer', 'Towels'] },
-			{ title: 'Kitchen', items: ['Stovetop', 'Microwave', 'Kitchenware', 'Breakfast bar'] },
-			{ title: 'Comfort', items: ['Air-conditioning', 'Heating', 'Free WiFi', 'Flat-screen TV'] },
+			{
+				title: 'Bedroom',
+				items: [
+					'Queen-size bed',
+					'Bed linens',
+					'Extra pillows and blankets',
+					'Room-darkening shades',
+					'Wardrobe and hangers',
+					'Iron',
+				],
+			},
+			{
+				title: 'Bathroom',
+				items: [
+					'Private bathroom',
+					'Shower',
+					'Hot water',
+					'Hairdryer',
+					'Shampoo, body soap and shower gel',
+					'Towels and toilet paper',
+				],
+			},
+			{
+				title: 'Kitchen',
+				items: [
+					'Stove',
+					'Microwave',
+					'Refrigerator',
+					'Toaster',
+					'Electric kettle',
+					'Pots, pans and cooking basics',
+					'Dishes, cutlery and wine glasses',
+				],
+			},
+			{ title: 'Comfort', items: ['Air-conditioning', 'Heating', 'Free WiFi', '42-inch HDTV with premium cable'] },
+			{ title: 'Family', items: ['Travel crib', 'High chair'] },
+			{ title: 'Safety', items: ['Fire extinguisher', 'First aid kit'] },
+			{
+				title: 'Arrival and stays',
+				items: ['Private entrance', 'Self check-in with lockbox', 'Long-term stays (28+ nights)'],
+			},
 		],
 		photos: [photo('studio.jpg', 'Studio with queen-size bed')],
 		// MISSING: more Studio photos. Add each to `photos` above and delete its line here.
 		missingPhotos: [
 			'Studio kitchen photo · not yet supplied',
 			'Studio bathroom photo · not yet supplied',
-			'Studio breakfast bar photo · not yet supplied',
+			'Studio table photo · not yet supplied',
 			'Studio photo · not yet supplied',
 		],
 	},
@@ -122,6 +174,7 @@ export const units: Unit[] = [
 		rating: '9.3',
 		bookingUrl: 'https://www.booking.com/hotel/hr/pyrotima-apartments.html',
 		airbnbUrl: 'https://www.airbnb.com/rooms/35799330',
+		meta: 'A two-bedroom apartment with living room, sofa bed and fully equipped kitchen in Zadar Old Town, for up to 4 guests. Rated 9.3 on Booking.com.',
 		facts: ['Up to 4 guests', 'Two bedrooms', 'Living room', 'Kitchen'],
 		line: 'Two bedrooms, living room with sofa bed, dining area and kitchen.',
 		about: [
@@ -129,17 +182,47 @@ export const units: Unit[] = [
 			'The building has one entrance into a small lobby, and each unit has its own private entrance from there.',
 		],
 		amenities: [
-			{ title: 'Bedrooms', items: ['Two bedrooms', 'Linens', 'Wardrobe'] },
 			{
-				title: 'Living area',
-				items: ['Sofa bed', 'Dining table', 'Desk', 'Flat-screen TV', 'Satellite channels'],
+				title: 'Bedrooms',
+				items: [
+					'Two bedrooms',
+					'Bed linens',
+					'Extra pillows and blankets',
+					'Room-darkening shades',
+					'Wardrobe and hangers',
+					'Iron',
+				],
 			},
+			{ title: 'Living area', items: ['Sofa bed', 'Dining table', 'Desk', '55-inch HDTV with premium cable'] },
 			{
 				title: 'Kitchen',
-				items: ['Stovetop', 'Microwave', 'Refrigerator', 'Electric kettle', 'Kitchenware'],
+				items: [
+					'Stove',
+					'Microwave',
+					'Refrigerator',
+					'Electric kettle',
+					'Pots, pans and cooking basics',
+					'Dishes and cutlery',
+				],
 			},
-			{ title: 'Bathroom', items: ['Private bathroom', 'Shower', 'Hairdryer', 'Towels'] },
+			{
+				title: 'Bathroom',
+				items: [
+					'Private bathroom',
+					'Shower',
+					'Hot water',
+					'Hairdryer',
+					'Shampoo, body soap and shower gel',
+					'Towels and toilet paper',
+				],
+			},
 			{ title: 'Comfort', items: ['Air-conditioning', 'Heating', 'Free WiFi'] },
+			{ title: 'Family', items: ['Crib', 'Travel crib', 'High chair'] },
+			{ title: 'Safety', items: ['Fire extinguisher', 'First aid kit'] },
+			{
+				title: 'Arrival and stays',
+				items: ['Private entrance', 'Self check-in with lockbox', 'Long-term stays (28+ nights)'],
+			},
 		],
 		photos: [
 			photo('two-bedroom-living.jpg', 'Living room with sofa and dining table'),
@@ -163,7 +246,8 @@ export const unitPolicies = [
 	{ label: 'Check-in', value: '2:00 pm – midnight' },
 	{ label: 'Check-out', value: 'By 10:00 am' },
 	{ label: 'Pets', value: 'Not allowed' },
-	{ label: 'Parking', value: 'Public parking nearby, €1 per hour' },
+	{ label: 'Smoking', value: 'Not allowed' },
+	{ label: 'Parking', value: 'Paid public parking nearby' },
 	{ label: 'Airport shuttle', value: 'Available on request' },
 	{ label: 'Access', value: 'Upper floors by stairs only' },
 ];

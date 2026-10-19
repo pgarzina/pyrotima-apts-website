@@ -1,0 +1,26 @@
+---
+/*
+  Shows a piece of legal text with every [bracketed placeholder]
+  highlighted in yellow, so unfinished details are easy to spot.
+  Usage: <TemplateText text="Operated by [owner name]." />
+*/
+interface Props {
+	text: string | null;
+}
+
+const { text } = Astro.props;
+// Splitting on a pattern in brackets keeps the [placeholders] as their own pieces
+const parts = (text ?? '').split(/(\[[^\]]+\])/).filter(Boolean);
+---
+
+{parts.map((part) => (part.startsWith('[') ? <mark class="placeholder">{part}</mark> : part))}
+
+<style>
+	.placeholder {
+		background: var(--color-missing-bg);
+		color: var(--color-missing-ink);
+		padding: 1px 1px;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
+	}
+</style>

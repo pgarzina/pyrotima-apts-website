@@ -37,8 +37,9 @@ const otherUnits = units.filter((u) => u.slug !== unit.slug);
 ---
 
 <BaseLayout
-	title={`${unit.name} · Pyrotima Apartments, Zadar Old Town`}
-	description={`${unit.name} at Pyrotima Apartments in Zadar’s Old Town: ${unit.facts.join(', ').toLowerCase()}. ${unit.line}`}
+	title={`${unit.name} in Zadar Old Town · Pyrotima Apartments`}
+	description={unit.meta}
+	image={`/img/og-${unit.slug}.jpg`}
 >
 	<div class="page">
 		<Header current={unit.slug} />
