@@ -142,3 +142,58 @@ p {
 	clip: rect(0 0 0 0);
 	white-space: nowrap;
 }
+
+/* Fields and button of the Rentlio booking forms, on the green booking panels */
+.rentlio-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.rentlio-field span {
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-on-green-muted);
+}
+
+/* 16px text stops phones zooming in when a field is tapped */
+.rentlio-field input,
+.rentlio-field select {
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 0;
+	background: var(--color-cream);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	color-scheme: light;
+}
+
+.rentlio-field input:focus-visible,
+.rentlio-field select:focus-visible,
+.rentlio-button:focus-visible {
+	outline: 2px solid var(--color-cream);
+	outline-offset: 2px;
+}
+
+.rentlio-button {
+	display: block;
+	width: 100%;
+	min-height: 48px;
+	background: var(--color-cream);
+	color: var(--color-ink);
+	padding: 14px 24px;
+	border: 0;
+	font-family: var(--font-sans);
+	font-size: 16px;
+	font-weight: 500;
+	text-align: center;
+	cursor: pointer;
+}
+
+.rentlio-button:hover {
+	opacity: 0.75;
+}

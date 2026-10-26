@@ -1,0 +1,123 @@
+---
+/*
+  Booking form for the homepage "Book your stay" section.
+
+  The guest picks a unit, and the form sends them to that unit's Rentlio
+  page with their dates and number of guests filled in. The form can't be
+  sent until a unit is chosen. The links come from `rentlioUrl` in
+  src/data/units.ts.
+*/
+import { units } from '../data/units';
+
+// Each unit's link becomes the form's address (action) plus any hidden
+// settings, such as which unit to show
+const options = units
+	.filter((u) => u.rentlioUrl)
+	.map((u) => {
+		const url = new URL(u.rentlioUrl!);
+		return {
+			label: u.name,
+			maxGuests: u.maxGuests,
+			action: `${url.origin}${url.pathname}`,
+			unitTypeId: url.searchParams.get('unitTypeId') ?? '',
+		};
+	});
+
+const allGuests = Math.max(...options.map((o) => o.maxGuests));
+---
+
+<form class="home-booking" method="get" action={options[0].action} data-rentlio-form data-home-booking>
+	<input type="hidden" name="language" value="en" />
+	<input type="hidden" name="unitTypeId" data-unit-type />
+	<input type="hidden" name="from" data-rentlio-from />
+	<input type="hidden" name="to" data-rentlio-to />
+
+	<label class="rentlio-field unit">
+		<span>Unit</span>
+		<select required data-unit-choice>
+			<option value="" disabled selected>Choose a unit</option>
+			{
+				options.map((o) => (
+					<option
+						value={o.label}
+						data-action={o.action}
+						data-unit-type-id={o.unitTypeId}
+						data-max-guests={o.maxGuests}
+					>
+						{o.label} · up to {o.maxGuests} guests
+					</option>
+				))
+			}
+		</select>
+	</label>
+	<label class="rentlio-field">
+		<span>Check-in</span>
+		<input type="date" data-rentlio-date="from" />
+	</label>
+	<label class="rentlio-field">
+		<span>Check-out</span>
+		<input type="date" data-rentlio-date="to" />
+	</label>
+	<label class="rentlio-field">
+		<span>Guests</span>
+		<select name="adults" data-guests>
+			{
+				Array.from({ length: allGuests }, (_, i) => i + 1).map((n) => (
+					<option value={n} selected={n === 2}>
+						{n} {n === 1 ? 'guest' : 'guests'}
+					</option>
+				))
+			}
+		</select>
+	</label>
+
+	<button type="submit" class="rentlio-button">Check availability</button>
+</form>
+
+<script>
+	import '../scripts/rentlio-form';
+
+	// When the unit changes: point the form at that unit's booking page and
+	// only offer as many guests as the unit sleeps
+	document.querySelectorAll<HTMLFormElement>('[data-home-booking]').forEach((form) => {
+		const choice = form.querySelector<HTMLSelectElement>('[data-unit-choice]')!;
+		const unitType = form.querySelector<HTMLInputElement>('[data-unit-type]')!;
+		const guests = form.querySelector<HTMLSelectElement>('[data-guests]')!;
+
+		const update = () => {
+			const selected = choice.selectedOptions[0];
+			if (!selected?.dataset.action) return; // no unit chosen yet
+			const max = Number(selected.dataset.maxGuests);
+			form.action = selected.dataset.action!;
+			unitType.value = selected.dataset.unitTypeId!;
+			unitType.disabled = !unitType.value;
+
+			for (const option of guests.options) {
+				const tooMany = Number(option.value) > max;
+				option.hidden = tooMany;
+				option.disabled = tooMany;
+			}
+			if (Number(guests.value) > max) guests.value = String(max);
+		};
+
+		choice.addEventListener('change', update);
+		// The browser may keep a previous choice when coming back to the page
+		window.addEventListener('pageshow', update);
+	});
+</script>
+
+<style>
+	.home-booking {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+		gap: 16px 12px;
+		align-items: end;
+	}
+
+	/* The unit names are longest, so give that field more room on wide screens */
+	@media (min-width: 900px) {
+		.home-booking {
+			grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr;
+		}
+	}
+</style>

@@ -10,6 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import Map from '../components/Map.astro';
+import HomeBooking from '../components/HomeBooking.astro';
 import { site, units, ratings, listings, nearby, goodToKnow } from '../data/site';
 import { units as unitPages, unitUrl } from '../data/units';
 
@@ -186,11 +187,7 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 					<h2 id="book-title">Book your stay</h2>
 					<span>Availability for all three units</span>
 				</div>
-				<!-- PLACEHOLDER: the Rentlio booking widget will be embedded here -->
-				<div class="book-placeholder">
-					<strong>Booking engine placeholder</strong>
-					<span>The Rentlio booking widget will be embedded here</span>
-				</div>
+				<HomeBooking />
 			</section>
 
 			<!-- ========== Good to know ========== -->
@@ -709,26 +706,6 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 	.book-top span {
 		font-size: 15px;
 		color: var(--color-on-green-muted);
-	}
-
-	.book-placeholder {
-		min-height: 200px;
-		border: 1.5px dashed var(--color-on-green-line);
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: 16px;
-		font-family: var(--font-mono);
-		font-size: 13px;
-		color: var(--color-on-green-muted);
-	}
-
-	.book-placeholder strong {
-		color: #fff;
-		font-weight: 500;
 	}
 
 	/* ---------- Location ---------- */
