@@ -13,16 +13,28 @@ import Map from '../components/Map.astro';
 import { site, units, ratings, listings, nearby, goodToKnow } from '../data/site';
 import { units as unitPages, unitUrl } from '../data/units';
 
-import streetView from '../assets/street-view.jpg';
-import room from '../assets/room.jpg';
-import studio from '../assets/studio.jpg';
-import twoBedroom from '../assets/two-bedroom-living.jpg';
+import heroPhoto from '../assets/zadar-old-town-aerial.jpg';
+import zadarOldTown from '../assets/zadar-old-town.jpg';
+import zadarGreeting from '../assets/zadar-greeting-to-the-sun.jpg';
+import zadarSunset from '../assets/zadar-sunset.jpg';
+import zadarNight from '../assets/zadar-night.jpg';
+import room from '../assets/room-01.jpg';
+import studio from '../assets/studio-01.jpg';
+import twoBedroom from '../assets/two-bedroom-01.jpg';
 import google from '../assets/logos/google.svg';
 import booking from '../assets/logos/booking.svg';
 import expedia from '../assets/logos/expedia.svg';
 import airbnb from '../assets/logos/airbnb.svg';
 
 const unitImages = { room, studio, twoBedroom };
+
+// Photos of Zadar shown under the Location section, with their captions
+const zadarPhotos = [
+	{ src: zadarOldTown, caption: 'The Old Town from above' },
+	{ src: zadarGreeting, caption: 'Greeting to the Sun at sunset' },
+	{ src: zadarSunset, caption: 'Sunset on the waterfront' },
+	{ src: zadarNight, caption: 'The Old Town at night' },
+];
 const logos = { google, booking, expedia, airbnb };
 
 // Google stars: how full each of the 5 stars is, in % (4.6 → 100,100,100,100,60)
@@ -44,8 +56,8 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 			<!-- ========== Hero ========== -->
 			<section class="hero">
 				<Image
-					src={streetView}
-					alt="View from the window onto a stone street in Zadar"
+					src={heroPhoto}
+					alt="Aerial view of Zadar’s Old Town peninsula and the sea"
 					class="hero-image"
 					widths={[480, 768, 1024]}
 					sizes="(max-width: 1280px) 100vw, 1280px"
@@ -218,6 +230,26 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 				</div>
 				<Map ratio="4 / 3" />
 			</section>
+
+			<!-- Photos of Zadar -->
+			<ul class="zadar-photos" aria-label="Photos of Zadar">
+				{
+					zadarPhotos.map((photo) => (
+						<li>
+							<figure>
+								<Image
+									src={photo.src}
+									alt={photo.caption}
+									widths={[400, 640]}
+									sizes="(max-width: 600px) 50vw, 300px"
+									class="zadar-photo"
+								/>
+								<figcaption>{photo.caption}</figcaption>
+							</figure>
+						</li>
+					))
+				}
+			</ul>
 
 			<!-- ========== What's nearby ========== -->
 			<section class="nearby-section" aria-labelledby="nearby-title">
@@ -711,6 +743,43 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 	.address {
 		font-size: clamp(32px, 4.4vw, 44px);
 		line-height: 1.1;
+	}
+
+	/* Four photos of Zadar: one row on wide screens, two by two on phones */
+	.zadar-photos {
+		list-style: none;
+		margin: 0;
+		padding: 48px var(--gutter) 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+	}
+
+	@media (max-width: 900px) {
+		.zadar-photos {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 16px 12px;
+		}
+	}
+
+	.zadar-photos figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.zadar-photos :global(.zadar-photo) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		display: block;
+	}
+
+	.zadar-photos figcaption {
+		font-size: 14px;
+		color: var(--color-subtle);
 	}
 
 	/* ---------- Nearby ---------- */

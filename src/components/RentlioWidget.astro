@@ -1,8 +1,17 @@
 ---
 /*
-  Booking widget for one unit.
-  PLACEHOLDER: the owner will supply the Rentlio embed code for each unit.
-  When it arrives, replace the placeholder box below with that code.
+  Booking form for one unit, inside the green "Book your stay" panel.
+
+  Rentlio doesn't allow its booking page to be shown inside other websites,
+  so this is a small search form instead: the guest picks dates and the
+  number of guests, and "Book your stay" opens the unit's Rentlio page
+  with those filled in. Left empty, Rentlio shows its own calendar.
+
+  The Rentlio link for each unit is `rentlioUrl` in src/data/units.ts.
+  PLACEHOLDER: units without a link yet show a dashed placeholder box.
+
+  Rentlio needs dates as DD-MM-YYYY, so a small script converts the
+  date pickers' values when the form is sent.
 */
 import { units, type UnitSlug } from '../data/units';
 
@@ -11,14 +20,176 @@ interface Props {
 }
 
 const unit = units.find((u) => u.slug === Astro.props.unit)!;
+
+// Split the link into the page address and its settings (e.g. which unit
+// to show), which the form sends along as hidden fields
+const rentlio = unit.rentlioUrl ? new URL(unit.rentlioUrl) : null;
+const action = rentlio ? `${rentlio.origin}${rentlio.pathname}` : '';
+const hidden = rentlio ? [...rentlio.searchParams.entries()] : [];
+const guestOptions = Array.from({ length: unit.maxGuests }, (_, i) => i + 1);
 ---
 
-<div class="rentlio-placeholder">
-	<strong>Booking engine placeholder</strong>
-	<span>Rentlio widget for the {unit.short}</span>
-</div>
+{
+	rentlio ? (
+		<form class="rentlio-form" method="get" action={action} data-rentlio-form>
+			{hidden.map(([name, value]) => (
+				<input type="hidden" name={name} value={value} />
+			))}
+			<input type="hidden" name="language" value="en" />
+			<input type="hidden" name="from" data-rentlio-from />
+			<input type="hidden" name="to" data-rentlio-to />
+
+			<div class="dates">
+				<label class="field">
+					<span>Check-in</span>
+					<input type="date" data-rentlio-date="from" />
+				</label>
+				<label class="field">
+					<span>Check-out</span>
+					<input type="date" data-rentlio-date="to" />
+				</label>
+			</div>
+			<label class="field">
+				<span>Guests</span>
+				<select name="adults">
+					{guestOptions.map((n) => (
+						<option value={n} selected={n === Math.min(2, unit.maxGuests)}>
+							{n} {n === 1 ? 'guest' : 'guests'}
+						</option>
+					))}
+				</select>
+			</label>
+
+			<button type="submit" class="book-button">
+				Book your stay
+			</button>
+		</form>
+	) : (
+		<>
+			<div class="rentlio-placeholder">
+				<strong>Booking engine placeholder</strong>
+				<span>Rentlio widget for the {unit.short}</span>
+			</div>
+			<a href="#" class="book-button">
+				Book your stay
+			</a>
+		</>
+	)
+}
+
+<script>
+	// Convert the date pickers' YYYY-MM-DD into Rentlio's DD-MM-YYYY when sending,
+	// and stop check-out being picked before check-in.
+	const toRentlio = (value: string) => (value ? value.split('-').reverse().join('-') : '');
+
+	document.querySelectorAll<HTMLFormElement>('[data-rentlio-form]').forEach((form) => {
+		const from = form.querySelector<HTMLInputElement>('[data-rentlio-date="from"]')!;
+		const to = form.querySelector<HTMLInputElement>('[data-rentlio-date="to"]')!;
+		const fromField = form.querySelector<HTMLInputElement>('[data-rentlio-from]')!;
+		const toField = form.querySelector<HTMLInputElement>('[data-rentlio-to]')!;
+
+		// Earliest dates: today for check-in, the day after check-in for check-out
+		const dayAfter = (value: string) => {
+			const date = new Date(`${value}T12:00:00`);
+			date.setDate(date.getDate() + 1);
+			return date.toISOString().slice(0, 10);
+		};
+		const today = new Date();
+		const todayValue = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+			.toISOString()
+			.slice(0, 10);
+		from.min = todayValue;
+		to.min = dayAfter(todayValue);
+
+		from.addEventListener('change', () => {
+			if (!from.value) return;
+			to.min = dayAfter(from.value);
+			if (to.value && to.value < to.min) to.value = '';
+		});
+
+		form.addEventListener('submit', () => {
+			fromField.value = toRentlio(from.value);
+			toField.value = toRentlio(to.value);
+			// Leave out empty date fields so Rentlio shows its own calendar
+			fromField.disabled = !fromField.value;
+			toField.disabled = !toField.value;
+		});
+
+		// Coming back with the browser's Back button: re-enable the fields
+		window.addEventListener('pageshow', () => {
+			fromField.disabled = false;
+			toField.disabled = false;
+		});
+	});
+</script>
 
 <style>
+	.rentlio-form {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.dates {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+		gap: 16px 12px;
+	}
+
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.field span {
+		font-size: 13px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-on-green-muted);
+	}
+
+	/* 16px text stops phones zooming in when a field is tapped */
+	.field input,
+	.field select {
+		width: 100%;
+		min-height: 48px;
+		padding: 10px 12px;
+		border: 0;
+		border-radius: 0;
+		background: var(--color-cream);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 16px;
+		color-scheme: light;
+	}
+
+	.field input:focus-visible,
+	.field select:focus-visible,
+	.book-button:focus-visible {
+		outline: 2px solid var(--color-cream);
+		outline-offset: 2px;
+	}
+
+	.book-button {
+		display: block;
+		width: 100%;
+		margin-top: 4px;
+		background: var(--color-cream);
+		color: var(--color-ink);
+		padding: 16px 24px;
+		border: 0;
+		font-family: var(--font-sans);
+		font-size: 16px;
+		font-weight: 500;
+		text-align: center;
+		cursor: pointer;
+	}
+
+	.book-button:hover {
+		opacity: 0.75;
+	}
+
 	.rentlio-placeholder {
 		min-height: 280px;
 		border: 1.5px dashed var(--color-on-green-line);
