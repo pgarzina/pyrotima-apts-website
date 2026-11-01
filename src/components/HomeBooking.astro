@@ -16,9 +16,12 @@ const options = units
 	.map((u) => {
 		const url = new URL(u.rentlioUrl!);
 		return {
+			slug: u.slug,
 			label: u.name,
 			maxGuests: u.maxGuests,
 			action: `${url.origin}${url.pathname}`,
+			// Short name of the Rentlio booking page for analytics, e.g. 'pyrotima-two-bed-apt'
+			bookingEngine: url.hostname.split('.')[0],
 			unitTypeId: url.searchParams.get('unitTypeId') ?? '',
 		};
 	});
@@ -26,7 +29,7 @@ const options = units
 const allGuests = Math.max(...options.map((o) => o.maxGuests));
 ---
 
-<form class="home-booking" method="get" action={options[0].action} data-rentlio-form data-home-booking>
+<form class="home-booking" method="get" action={options[0].action} data-rentlio-form data-home-booking data-track-location="homepage">
 	<input type="hidden" name="language" value="en" />
 	<input type="hidden" name="unitTypeId" data-unit-type />
 	<input type="hidden" name="from" data-rentlio-from />
@@ -40,6 +43,8 @@ const allGuests = Math.max(...options.map((o) => o.maxGuests));
 				options.map((o) => (
 					<option
 						value={o.label}
+						data-accommodation={o.slug}
+						data-booking-engine={o.bookingEngine}
 						data-action={o.action}
 						data-unit-type-id={o.unitTypeId}
 						data-max-guests={o.maxGuests}

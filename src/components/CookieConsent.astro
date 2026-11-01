@@ -1,0 +1,231 @@
+---
+/*
+  Cookie banner and Google Analytics 4, shared by every page (via BaseLayout).
+
+  How it works (Google Consent Mode v2, "basic" setup):
+  - Until the visitor clicks "Accept analytics", Google Analytics is not
+    loaded at all: no script, no cookies, no data sent.
+  - After accepting, the GA script is added once and records page views.
+    Advertising consent always stays denied (we don't use Google Ads).
+  - The choice is saved in the browser (localStorage) for 12 months. The
+    "Cookie settings" link in the footer opens the banner again.
+  - Withdrawing consent deletes the GA cookies and reloads the page so GA
+    stops running (also in any other open tab of the site).
+  - GA only runs on the live site (pyrotima.apartments), so testing on your
+    own computer doesn't add fake visits.
+
+  Other scripts send events through window.pyrotimaAnalytics.track(), which
+  does nothing without consent (see src/scripts/rentlio-form.ts).
+*/
+import { site } from '../data/site';
+
+const config = {
+	id: site.analyticsId,
+	host: Astro.site!.hostname,
+};
+---
+
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden data-cookie-banner>
+	<p class="cookie-text">
+		<strong id="cookie-title">Cookies</strong>
+		We’d like to use Google Analytics cookies to understand how visitors use this site. They’re
+		only set if you accept. <a href="/privacy/#cookies">Privacy policy</a>
+	</p>
+	<div class="cookie-actions">
+		<button type="button" class="cookie-button" data-consent="denied">Reject optional cookies</button>
+		<button type="button" class="cookie-button" data-consent="granted">Accept analytics</button>
+	</div>
+</div>
+
+<script is:inline define:vars={{ config }}>
+	(() => {
+		const KEY = 'pyrotima-cookie-consent';
+		const MAX_AGE = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
+
+		// Consent Mode v2: everything denied until the visitor chooses
+		window.dataLayer = window.dataLayer || [];
+		window.gtag = function () {
+			window.dataLayer.push(arguments);
+		};
+		window.gtag('consent', 'default', {
+			ad_storage: 'denied',
+			ad_user_data: 'denied',
+			ad_personalization: 'denied',
+			analytics_storage: 'denied',
+		});
+
+		// The saved choice: 'granted', 'denied' or null (not chosen, or older than 12 months)
+		const readChoice = () => {
+			try {
+				const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+				return saved && Date.now() - saved.date < MAX_AGE ? saved.analytics : null;
+			} catch {
+				return null;
+			}
+		};
+		const saveChoice = (analytics) => {
+			try {
+				localStorage.setItem(KEY, JSON.stringify({ analytics, date: Date.now() }));
+			} catch {}
+		};
+
+		let loaded = false;
+		const loadAnalytics = () => {
+			if (loaded || location.hostname !== config.host) return;
+			loaded = true;
+			window.gtag('consent', 'update', { analytics_storage: 'granted' });
+			const script = document.createElement('script');
+			script.async = true;
+			script.src = `https://www.googletagmanager.com/gtag/js?id=${config.id}`;
+			document.head.appendChild(script);
+			window.gtag('js', new Date());
+			// Sends the page view; no Google signals or ad personalisation
+			window.gtag('config', config.id, {
+				allow_google_signals: false,
+				allow_ad_personalization_signals: false,
+			});
+		};
+
+		// Remove _ga and _ga_<ID> cookies, on this host and the main domain
+		const deleteAnalyticsCookies = () => {
+			const domains = ['', location.hostname, `.${location.hostname.replace(/^www\./, '')}`];
+			document.cookie.split(';').forEach((cookie) => {
+				const name = cookie.split('=')[0].trim();
+				if (!name.startsWith('_ga')) return;
+				domains.forEach((domain) => {
+					document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+				});
+			});
+		};
+
+		// Withdrawn consent: no more events from this page, cookies deleted, and if
+		// GA was running, a reload so its script is gone
+		const stopAnalytics = () => {
+			const wasLoaded = loaded;
+			loaded = false;
+			if (wasLoaded) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+			deleteAnalyticsCookies();
+			if (wasLoaded) location.reload();
+		};
+
+		window.pyrotimaAnalytics = {
+			// Send a GA event (only if the visitor accepted). Returns true if sent.
+			track(name, params) {
+				if (!loaded) return false;
+				window.gtag('event', name, params);
+				return true;
+			},
+		};
+
+		const choice = readChoice();
+		if (choice === 'granted') loadAnalytics();
+
+		// ----- Banner -----
+		const banner = document.querySelector('[data-cookie-banner]');
+		const buttons = banner.querySelectorAll('[data-consent]');
+
+		const showBanner = () => {
+			const current = readChoice();
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.consent === current)));
+			banner.hidden = false;
+		};
+
+		buttons.forEach((button) =>
+			button.addEventListener('click', () => {
+				const value = button.dataset.consent;
+				saveChoice(value);
+				banner.hidden = true;
+				if (value === 'granted') {
+					loadAnalytics();
+				} else {
+					stopAnalytics();
+				}
+			}),
+		);
+
+		// Another tab changed the choice: follow it here too
+		window.addEventListener('storage', (event) => {
+			if (event.key !== KEY) return;
+			const current = readChoice();
+			if (current === 'granted') loadAnalytics();
+			else if (current === 'denied') stopAnalytics();
+		});
+
+		// "Cookie settings" link in the footer
+		document.addEventListener('click', (event) => {
+			if (!event.target.closest('[data-cookie-settings]')) return;
+			event.preventDefault();
+			showBanner();
+		});
+
+		if (choice === null) showBanner();
+	})();
+</script>
+
+<style>
+	.cookie-banner {
+		position: fixed;
+		z-index: 100;
+		left: 16px;
+		right: 16px;
+		bottom: 16px;
+		max-width: 560px;
+		padding: 20px;
+		background: var(--color-card);
+		border: 1px solid var(--color-line);
+		box-shadow: 0 8px 32px rgb(35 39 31 / 0.14);
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		font-size: 15px;
+		line-height: 1.5;
+		color: var(--color-muted);
+	}
+
+	.cookie-banner[hidden] {
+		display: none;
+	}
+
+	.cookie-text strong {
+		display: block;
+		margin-bottom: 4px;
+		font-family: var(--font-serif);
+		font-size: 22px;
+		font-weight: 400;
+		color: var(--color-ink);
+	}
+
+	.cookie-text a {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	/* Both choices look the same, so neither is pushed */
+	.cookie-actions {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+		gap: 10px;
+	}
+
+	.cookie-button {
+		min-height: 48px;
+		padding: 12px 16px;
+		border: 0;
+		background: var(--color-green);
+		color: var(--color-cream);
+		font-family: var(--font-sans);
+		font-size: 15px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.cookie-button:hover {
+		opacity: 0.85;
+	}
+
+	.cookie-button:focus-visible {
+		outline: 2px solid var(--color-green);
+		outline-offset: 2px;
+	}
+</style>

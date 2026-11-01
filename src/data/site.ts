@@ -24,6 +24,9 @@ export const site = {
 	phone: '092 423 7328' as string | null,
 	phoneLink: '+385924237328',
 	email: 'info@pyrotima.apartments' as string | null,
+	// Google Analytics 4. Only loads on the live site, after the visitor accepts
+	// analytics cookies (src/components/CookieConsent.astro).
+	analyticsId: 'G-CX2LPZPXDF',
 };
 
 export const units = [

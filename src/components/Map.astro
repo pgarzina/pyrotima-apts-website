@@ -1,8 +1,11 @@
 ---
 /*
   Google Maps embed showing the Pyrotima Apartments listing, used in the
-  Location sections. It only loads when it's about to scroll into view
-  (loading="lazy"). The listing ID comes from src/data/site.ts.
+  Location sections. The listing ID comes from src/data/site.ts.
+
+  Click to load: the page first shows a placeholder with a "Load Google Maps"
+  button. Google's map (and any cookies it sets) only loads after the visitor
+  clicks it. The map is kept in a <template>, which browsers don't load.
 */
 import { site } from '../data/site';
 
@@ -14,21 +17,84 @@ interface Props {
 const { ratio } = Astro.props;
 ---
 
-<iframe
-	class="map"
-	style={`aspect-ratio: ${ratio}`}
-	src={`https://www.google.com/maps?cid=${site.address.mapsCid}&output=embed`}
-	title={`Map showing ${site.address.street}, ${site.address.city}`}
-	loading="lazy"
-	referrerpolicy="no-referrer-when-downgrade"
-	allowfullscreen></iframe>
+<div class="map" style={`aspect-ratio: ${ratio}`} data-map>
+	<div class="map-placeholder">
+		<p class="map-title">Map of {site.address.short}</p>
+		<button type="button" class="button map-button" data-map-load>Load Google Maps</button>
+		<p class="map-note">
+			The map is provided by Google. Loading it sends data to Google, which may set cookies. <a
+				href="/privacy/#cookies">Privacy policy</a
+			>
+		</p>
+	</div>
+	<template data-map-template>
+		<iframe
+			src={`https://www.google.com/maps?cid=${site.address.mapsCid}&output=embed`}
+			title={`Map showing ${site.address.street}, ${site.address.city}`}
+			referrerpolicy="no-referrer-when-downgrade"
+			allowfullscreen></iframe>
+	</template>
+</div>
+
+<script>
+	// Swap the placeholder for the map when the visitor asks for it
+	document.querySelectorAll<HTMLElement>('[data-map]').forEach((map) => {
+		map.querySelector('[data-map-load]')!.addEventListener('click', () => {
+			const template = map.querySelector<HTMLTemplateElement>('[data-map-template]')!;
+			const iframe = template.content.firstElementChild!.cloneNode(true) as HTMLIFrameElement;
+			map.replaceChildren(iframe);
+			iframe.focus(); // keyboard users carry on inside the map
+		});
+	});
+</script>
 
 <style>
 	.map {
+		width: 100%;
+		min-height: 280px; /* room for the placeholder text on phones */
+		background: #e6e1d6; /* also shows while the map loads */
+	}
+
+	.map iframe {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
 		border: 0;
-		background: #e6e1d6; /* shows while the map loads */
+	}
+
+	.map-placeholder {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		padding: 24px;
+		text-align: center;
+	}
+
+	.map-title {
+		font-family: var(--font-serif);
+		font-size: 24px;
+		color: var(--color-ink);
+	}
+
+	.map-button {
+		border: 0;
+		font-family: var(--font-sans);
+		cursor: pointer;
+	}
+
+	.map-note {
+		max-width: 38ch;
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--color-subtle);
+	}
+
+	.map-note a {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 </style>

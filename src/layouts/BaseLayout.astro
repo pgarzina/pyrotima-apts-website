@@ -9,6 +9,7 @@
   structured data (JSON-LD) that describes the property to search engines.
 */
 import '../styles/global.css';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
 	title: string;
@@ -78,5 +79,6 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 	</head>
 	<body>
 		<slot />
+		<CookieConsent />
 	</body>
 </html>

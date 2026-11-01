@@ -3,7 +3,8 @@
   Site footer, shared by every page. (The "Contact" link jumps to the
   Contact section above it, not here.)
   Its side margin follows the page's --gutter, so it lines up with the content above.
-  The small row at the bottom links to the privacy policy and legal notice.
+  The small row at the bottom links to the privacy policy and legal notice,
+  and "Cookie settings" opens the cookie banner again (CookieConsent.astro).
 */
 import Missing from './Missing.astro';
 import { site } from '../data/site';
@@ -19,6 +20,7 @@ import { site } from '../data/site';
 	<nav class="footer-legal" aria-label="Legal">
 		<a href="/privacy/">Privacy policy</a>
 		<a href="/legal-notice/">Legal notice</a>
+		<button type="button" class="footer-cookies" data-cookie-settings>Cookie settings</button>
 	</nav>
 </footer>
 
@@ -56,5 +58,19 @@ import { site } from '../data/site';
 		gap: 24px;
 		font-size: 13px;
 		color: var(--color-subtle);
+	}
+
+	/* A button (it opens the banner) that looks like the links next to it */
+	.footer-cookies {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.footer-cookies:hover {
+		opacity: 0.75;
 	}
 </style>

@@ -26,12 +26,14 @@ const unit = units.find((u) => u.slug === Astro.props.unit)!;
 const rentlio = unit.rentlioUrl ? new URL(unit.rentlioUrl) : null;
 const action = rentlio ? `${rentlio.origin}${rentlio.pathname}` : '';
 const hidden = rentlio ? [...rentlio.searchParams.entries()] : [];
+// Short name of the Rentlio booking page for analytics, e.g. 'pyrotima-room-and-studio'
+const bookingEngine = rentlio ? rentlio.hostname.split('.')[0] : '';
 const guestOptions = Array.from({ length: unit.maxGuests }, (_, i) => i + 1);
 ---
 
 {
 	rentlio ? (
-		<form class="rentlio-form" method="get" action={action} data-rentlio-form>
+		<form class="rentlio-form" method="get" action={action} data-rentlio-form data-accommodation={unit.slug} data-booking-engine={bookingEngine} data-track-location="unit_page">
 			{hidden.map(([name, value]) => (
 				<input type="hidden" name={name} value={value} />
 			))}
