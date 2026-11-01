@@ -23,7 +23,7 @@ export const site = {
 	// version that phones dial when someone taps it
 	phone: '092 423 7328' as string | null,
 	phoneLink: '+385924237328',
-	email: 'info@pyrotima.hr' as string | null,
+	email: 'info@pyrotima.apartments' as string | null,
 };
 
 export const units = [
