@@ -2,23 +2,21 @@
   Text for the Privacy policy (/privacy/) and Legal notice (/legal-notice/).
   Copied word for word from the design (Legal.dc.html).
 
-  TEMPLATE: anything in [square brackets] still needs filling in. It shows
-  highlighted in yellow on the page until you replace it. Have the finished
-  text checked by a lawyer or accountant, then remove the "Template" notice
-  in src/components/LegalPage.astro.
+  Anything you put in [square brackets] shows highlighted in yellow on the
+  page, as a reminder that it still needs filling in.
 */
 import { site } from './site';
 
 // `id` lets other pages link straight to a section, e.g. /privacy/#cookies
 type Section = { heading: string; paragraphs: string[]; id?: string };
 
-export const privacyUpdated = '[date]';
+export const privacyUpdated = '1 November 2026';
 
 export const privacy: Section[] = [
 	{
 		heading: 'Who we are',
 		paragraphs: [
-			`Pyrotima Apartments, Done Ive Prodana 12, Zadar, Croatia, is operated by [owner name / company name], OIB [number]. We are responsible for the personal data described in this policy. You can reach us at ${site.email} or ${site.phone}.`,
+			`Pyrotima Apartments, Done Ive Prodana 12, Zadar, Croatia, is run by a private accommodation provider, who is responsible for the personal data described in this policy. You can reach us at ${site.email} or ${site.phone}.`,
 		],
 	},
 	{
@@ -40,10 +38,10 @@ export const privacy: Section[] = [
 	{
 		heading: 'Who we share it with',
 		paragraphs: [
-			'Rentlio (booking engine and property management) [and the payment provider used by Rentlio].',
+			'Rentlio (booking engine and property management), and the payment provider Rentlio uses to process card payments.',
 			'Booking platforms, if you book through them: Booking.com, Expedia or Airbnb. Their own privacy policies apply.',
 			'Google, if you choose to load the map on this site. The map is provided by Google Maps.',
-			'Google Ireland Limited (Google Analytics), only if you accept analytics cookies. Google may also process this data in the United States. [Verify: Google’s certification under the EU–US Data Privacy Framework, and that the Google Analytics data processing terms are accepted in the Google Analytics account.]',
+			'Google Ireland Limited (Google Analytics), only if you accept analytics cookies. Google may also process this data in the United States, under the EU–US Data Privacy Framework.',
 			'Public authorities where the law requires it, such as the eVisitor guest registration system.',
 		],
 	},
@@ -53,7 +51,7 @@ export const privacy: Section[] = [
 		paragraphs: [
 			'This site does not use advertising cookies. We use analytics cookies only if you accept them in the cookie banner.',
 			'Your cookie choice: we save it in your browser’s local storage (not a cookie) so we don’t ask on every page. It is kept for 12 months, after which we ask again.',
-			'Analytics cookies, only if you accept: _ga and _ga_CX2LPZPXDF, set by Google Analytics to tell visits and visitors apart. They expire after [2 years – verify against Google’s current documentation]. Google signals and ad personalisation are switched off.',
+			'Analytics cookies, only if you accept: _ga and _ga_CX2LPZPXDF, set by Google Analytics to tell visits and visitors apart. They expire after 2 years. Google signals and ad personalisation are switched off.',
 			'You can change your choice at any time with “Cookie settings” at the bottom of every page. If you withdraw your consent, the analytics cookies are deleted.',
 			'The Google map only loads if you click “Load Google Maps”. Google may then set its own cookies. The booking engine (Rentlio) may set its own cookies when you use it.',
 		],
@@ -61,7 +59,7 @@ export const privacy: Section[] = [
 	{
 		heading: 'How long we keep it',
 		paragraphs: [
-			'We keep booking and guest records for as long as Croatian tax and tourism law requires, and email correspondence for [period]. After that we delete it.',
+			'We keep booking and guest records for as long as Croatian tax and tourism law requires, and emails for as long as needed to answer your question and handle any follow-up. After that we delete them.',
 			'Google Analytics data is kept for 14 months.',
 		],
 	},
@@ -75,14 +73,7 @@ export const privacy: Section[] = [
 
 // Legal notice: the key details, shown as a grid
 export const legalDetails = [
-	{ label: 'Operator', value: '[Owner name or company name]' },
 	{ label: 'Address', value: 'Done Ive Prodana 12, Zadar, Croatia' },
-	{ label: 'OIB', value: '[Personal identification number]' },
-	{
-		label: 'Registration',
-		value: '[Category and registration number of the accommodation, issued by the Zadar County office]',
-	},
-	{ label: 'VAT', value: '[VAT number, or “Not in the VAT system”]' },
 	{ label: 'Phone', value: site.phone },
 	{ label: 'Email', value: site.email },
 ];
@@ -99,6 +90,12 @@ export const legalText: Section[] = [
 		heading: 'Photos and text',
 		paragraphs: [
 			'Photos and text on this site belong to Pyrotima Apartments unless stated otherwise and may not be reused without permission.',
+		],
+	},
+	{
+		heading: 'Complaints',
+		paragraphs: [
+			`If something about your stay wasn’t right, please tell us. You can send a written complaint to ${site.email} or by post to Done Ive Prodana 12, Zadar, Croatia. We reply within 15 days.`,
 		],
 	},
 ];

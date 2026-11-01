@@ -2,8 +2,7 @@
 /*
   Frame shared by the Privacy policy and Legal notice pages:
   a simple header with "← Back to home", tabs to switch between the two
-  pages, the yellow "Template" notice, the page content (slot) and the footer.
-  Search engines are asked not to list these pages (noindex).
+  pages, the page content (slot) and the footer.
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from './Footer.astro';
@@ -23,7 +22,7 @@ const tabs = [
 ];
 ---
 
-<BaseLayout title={title} description={description} noindex>
+<BaseLayout title={title} description={description}>
 	<div class="page">
 		<header class="header">
 			<a href="/" class="logo">{site.name}</a>
@@ -44,15 +43,6 @@ const tabs = [
 					))
 				}
 			</nav>
-
-			<!-- TEMPLATE: remove this notice once the text has been checked -->
-			<div class="template-note">
-				<span class="template-label">Template</span>
-				<span>
-					Fill in the bracketed details and have the text checked by a lawyer or accountant before
-					going live. This is not legal advice.
-				</span>
-			</div>
 
 			<slot />
 		</main>
@@ -125,26 +115,6 @@ const tabs = [
 		background: var(--color-green);
 		border-color: var(--color-green);
 		color: var(--color-cream);
-	}
-
-	.template-note {
-		display: flex;
-		gap: 10px;
-		align-items: flex-start;
-		background: var(--color-missing-bg);
-		color: var(--color-missing-ink);
-		padding: 14px 16px;
-		font-size: 14px;
-		line-height: 1.5;
-	}
-
-	.template-label {
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		padding-top: 2px;
-		white-space: nowrap;
 	}
 
 	/* ---------- Shared by both pages' content ---------- */
