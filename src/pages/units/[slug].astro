@@ -15,6 +15,7 @@ import UnitGallery from '../../components/UnitGallery.astro';
 import RentlioWidget from '../../components/RentlioWidget.astro';
 import Map from '../../components/Map.astro';
 import { site } from '../../data/site';
+import { unitSchema } from '../../data/schema';
 import {
 	units,
 	unitUrl,
@@ -34,13 +35,18 @@ interface Props {
 
 const { unit } = Astro.props;
 const otherUnits = units.filter((u) => u.slug !== unit.slug);
+
+// Describes this unit to search engines (see src/data/schema.ts)
+const structuredData = JSON.stringify(unitSchema(unit, Astro.site!));
 ---
 
 <BaseLayout
 	title={`${unit.name} in Zadar Old Town · Pyrotima Apartments`}
 	description={unit.meta}
 	image={`/img/og-${unit.slug}.jpg`}
+	imageAlt={unit.photos[0].alt}
 >
+	<script is:inline slot="head" type="application/ld+json" set:html={structuredData} />
 	<div class="page">
 		<Header current={unit.slug} />
 

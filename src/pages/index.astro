@@ -13,6 +13,7 @@ import Map from '../components/Map.astro';
 import HomeBooking from '../components/HomeBooking.astro';
 import { site, units, ratings, listings, nearby, goodToKnow } from '../data/site';
 import { units as unitPages, unitUrl } from '../data/units';
+import { propertySchema } from '../data/schema';
 
 import heroPhoto from '../assets/zadar-old-town-aerial.jpg';
 import zadarOldTown from '../assets/zadar-old-town.jpg';
@@ -38,6 +39,9 @@ const zadarPhotos = [
 ];
 const logos = { google, booking, expedia, airbnb };
 
+// Describes the property to search engines (see src/data/schema.ts)
+const structuredData = JSON.stringify(propertySchema(Astro.site!));
+
 // Google stars: how full each of the 5 stars is, in % (4.6 → 100,100,100,100,60)
 const starFills = (score: string) =>
 	[0, 1, 2, 3, 4].map((i) => Math.round(Math.min(Math.max(Number(score) - i, 0), 1) * 100));
@@ -47,9 +51,10 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 ---
 
 <BaseLayout
-	title="Pyrotima Apartments · Room, Studio and Two-Bedroom Apartment in Zadar Old Town"
-	description="A room, a studio and a two-bedroom apartment in Zadar’s Old Town, a few steps from the Duke’s Palace. Free WiFi and air-conditioning."
+	title="Pyrotima Apartments · Apartments in Zadar Old Town, Croatia"
+	description="Accommodation in Zadar Old Town: a room, a studio and a two-bedroom apartment a few steps from the Duke’s Palace. Free WiFi and air-conditioning."
 >
+	<script is:inline slot="head" type="application/ld+json" set:html={structuredData} />
 	<div class="page">
 		<Header overlay />
 
