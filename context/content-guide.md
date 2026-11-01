@@ -14,6 +14,7 @@ soon as you save. Commit and push when happy.
 | "Also listed on" (Expedia, Airbnb) | `src/data/site.ts` → `listings` (Airbnb rows come from `units.ts`) |
 | Nearby places and distances | `src/data/site.ts` → `nearby` |
 | Homepage "Good to know" | `src/data/site.ts` → `goodToKnow` |
+| "Meet your host" (name, facts, photo, direct phone and email) | `src/data/site.ts` → `host` |
 | Unit page text, facts, amenities | `src/data/units.ts` → that unit |
 | Unit page "Good to know" (same on every unit) | `src/data/units.ts` → `unitPolicies` |
 | Unit page search description | `src/data/units.ts` → `meta` |

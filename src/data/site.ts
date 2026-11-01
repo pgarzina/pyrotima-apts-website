@@ -6,6 +6,7 @@
   "missing" tag in its place until you fill it in.
 */
 import { units as unitPages } from './units';
+import hostPhoto from '../assets/host.jpg';
 
 export const site = {
 	name: 'Pyrotima Apartments',
@@ -27,6 +28,18 @@ export const site = {
 	// Google Analytics 4. Only loads on the live site, after the visitor accepts
 	// analytics cookies (src/components/CookieConsent.astro).
 	analyticsId: 'G-CX2LPZPXDF',
+};
+
+// "Meet your host" section (src/components/Host.astro), from the Airbnb profile.
+// Set `photo` to null to show the host's initial in a green circle instead.
+export const host = {
+	name: 'Ante',
+	since: 'Started hosting in 2022',
+	photo: hostPhoto as ImageMetadata | null,
+	facts: ['Born in the 80s', 'Fun fact: homebrewer', 'Speaks English', 'Lives in Zadar, Croatia'],
+	phone: '+385 92 423 7328',
+	phoneLink: '+385924237328',
+	email: 'agarzina@gmail.com',
 };
 
 export const units = [

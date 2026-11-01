@@ -11,6 +11,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Contact from '../../components/Contact.astro';
+import Host from '../../components/Host.astro';
 import UnitGallery from '../../components/UnitGallery.astro';
 import RentlioWidget from '../../components/RentlioWidget.astro';
 import Map from '../../components/Map.astro';
@@ -130,6 +131,9 @@ const structuredData = JSON.stringify(unitSchema(unit, Astro.site!));
 					</div>
 				</aside>
 			</div>
+
+			<!-- ========== Meet your host ========== -->
+			<Host />
 
 			<!-- ========== Location ========== -->
 			<section id="location" class="location" aria-labelledby="location-title">

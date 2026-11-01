@@ -9,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import Host from '../components/Host.astro';
 import Map from '../components/Map.astro';
 import HomeBooking from '../components/HomeBooking.astro';
 import { site, units, ratings, listings, nearby, goodToKnow } from '../data/site';
@@ -194,6 +195,9 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 				</div>
 				<HomeBooking />
 			</section>
+
+			<!-- ========== Meet your host ========== -->
+			<Host />
 
 			<!-- ========== Good to know ========== -->
 			<section class="good-to-know" aria-labelledby="gtk-title">

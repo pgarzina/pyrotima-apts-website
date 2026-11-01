@@ -1,0 +1,125 @@
+---
+/*
+  "Meet your host" section, shared by the homepage and unit pages (just below
+  "Book your stay"). Left: a card with the host's photo, name and hosting start.
+  Right: a few facts and the host's direct phone and email.
+  The details live in src/data/site.ts → host. Until a photo is added there,
+  the card shows the host's initial in a green circle.
+*/
+import { Image } from 'astro:assets';
+import { host } from '../data/site';
+---
+
+<section class="host" aria-labelledby="host-title">
+	<div class="host-card">
+		{
+			host.photo ? (
+				<Image src={host.photo} alt={`${host.name}, your host`} width={180} class="host-photo" />
+			) : (
+				<span class="host-photo host-initial" aria-hidden="true">
+					{host.name.charAt(0)}
+				</span>
+			)
+		}
+		<span class="host-name">{host.name}</span>
+		<span class="host-since">{host.since}</span>
+	</div>
+
+	<div class="host-details">
+		<div class="eyebrow">Your host</div>
+		<h2 id="host-title" class="section-title--small">Meet your host</h2>
+		<ul class="host-facts">
+			{host.facts.map((fact) => <li>{fact}</li>)}
+		</ul>
+		<div class="host-contact">
+			<a href={`tel:${host.phoneLink}`}>{host.phone}</a>
+			<a href={`mailto:${host.email}`}>{host.email}</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.host {
+		margin: clamp(64px, 8vw, 96px) var(--gutter) 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+		gap: 40px 64px;
+		align-items: center;
+	}
+
+	.host-card {
+		background: var(--color-card);
+		padding: clamp(32px, 5vw, 48px) 24px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		text-align: center;
+	}
+
+	.host-photo {
+		width: 120px;
+		height: 120px;
+		margin-bottom: 14px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.host-initial {
+		display: grid;
+		place-items: center;
+		background: var(--color-green);
+		color: var(--color-cream);
+		font-family: var(--font-serif);
+		font-size: 56px;
+		line-height: 1;
+	}
+
+	.host-name {
+		font-family: var(--font-serif);
+		font-size: clamp(36px, 4vw, 44px);
+		line-height: 1.1;
+		color: var(--color-ink);
+	}
+
+	.host-since {
+		font-size: 15px;
+		color: var(--color-subtle);
+	}
+
+	.host-details {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.host-facts {
+		margin: 8px 0 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.host-facts li {
+		padding: 12px 0;
+		border-top: 1px solid var(--color-line);
+		font-size: 17px;
+		color: var(--color-muted);
+	}
+
+	.host-contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 32px;
+		padding-top: 16px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.host-contact a {
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--color-green);
+		overflow-wrap: anywhere;
+	}
+</style>

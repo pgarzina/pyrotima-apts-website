@@ -31,6 +31,7 @@ src/
                           full-screen "Menu" on phones
     Footer.astro          name, contact, Privacy / Legal notice / Cookie settings
     Contact.astro         "Questions before you book?" section
+    Host.astro            "Meet your host" section (below "Book your stay")
     UnitGallery.astro     unit photo grid + swipe row on phones + lightbox
     RentlioWidget.astro   booking form on unit pages
     HomeBooking.astro     booking form on the homepage (with unit choice)
