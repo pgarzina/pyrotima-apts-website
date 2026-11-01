@@ -62,7 +62,7 @@ export const privacy: Section[] = [
 		heading: 'How long we keep it',
 		paragraphs: [
 			'We keep booking and guest records for as long as Croatian tax and tourism law requires, and email correspondence for [period]. After that we delete it.',
-			'Google Analytics data is kept for [2 or 14 months – match the data retention setting in Google Analytics].',
+			'Google Analytics data is kept for 14 months.',
 		],
 	},
 	{
