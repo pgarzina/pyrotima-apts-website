@@ -1,43 +1,36 @@
-# Astro Starter Kit: Minimal
+# Pyrotima Apartments
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A fast, attractive accommodation website for [Pyrotima Apartments](https://pyrotima.apartments) in Zadar, Croatia. Built as a hands-on, end-to-end **vibe-coding learning project**, taking a real business website from initial planning and design through implementation and launch.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The goal was to learn how to work with AI agents while delivering something useful for real guests: clear accommodation information, a responsive design, and a straightforward path to booking.
 
-## 🚀 Project Structure
+## AI agents used
 
-Inside of your Astro project, you'll see the following folders and files:
+- **ChatGPT** — Initial planning and supporting tasks, including Cloudflare setup, analytics, and double-checking Claude's work.
+- **Claude Design** — Exploring and refining the website's visual identity and design.
+- **Claude Code** — Implementing the website and iterating on features and fixes.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Tech stack
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| Framework | Astro | Fast static pages, reusable components, and optimized images |
+| Styling | Custom CSS | Responsive layouts, shared colour and font variables, and component styles |
+| Browser interactions | TypeScript / JavaScript | Booking forms, galleries, navigation, and consent controls |
+| Version control | Git / GitHub | Source code and change history |
+| Build & deployment | Cloudflare Workers Builds | Automatic builds and deployments from GitHub's `main` branch |
+| Hosting | Cloudflare Workers with static assets | Serving the built website on the custom domain |
+| Domains & DNS | Cloudflare | Domain routing and redirects |
+| Reservations | Rentlio | Booking and availability |
+| Analytics | Google Analytics 4 | Consent-first page views and booking-engine handoff events |
+| SEO | Metadata, structured data, sitemap & Google Search Console | Search visibility and indexing |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Working on the project
 
-Any static assets, like images, can be placed in the `public/` directory.
+Use Node.js **22.22.0 or newer**. Install dependencies with `npm ci`, start locally with `npm run dev`, and build with `npm run build`. Pushes to `main` trigger Cloudflare's deployment process, configured in its dashboard.
 
-## 🧞 Commands
+Content lives in `src/data/`, shared UI in `src/components/`, and pages in `src/pages/`. For future maintainers, the [context notes](context/README.md) explain the architecture, booking integration, analytics, and deployment in more detail.
 
-All commands are run from the root of the project, from a terminal:
+## What I learned
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+AI helped turn an idea into a production website, but reviewing the output and testing the complete guest journey remained essential. The learning went beyond code: design, booking integrations, privacy, analytics, domains, and deployment were all part of shipping the finished site.
