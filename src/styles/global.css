@@ -7,6 +7,7 @@
 :root {
 	/* Colours */
 	--color-bg: #efebe3; /* warm limestone background */
+	--color-surround: #e4ddd0; /* darker stone either side of the page on wide screens */
 	--color-ink: #23271f; /* main text */
 	--color-muted: #4a4d44; /* body copy */
 	--color-subtle: #5f6257; /* small print */
@@ -49,6 +50,26 @@ body {
 	color: var(--color-ink);
 	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
+}
+
+/*
+  Wide screens: the page (max 1280px, see .page in each page file) sits on a
+  slightly darker stone background with a hairline down each side, so it reads
+  as a panel instead of content floating on an endless background.
+*/
+.page {
+	background: var(--color-bg);
+}
+
+@media (min-width: 1281px) {
+	body {
+		background: var(--color-surround);
+	}
+
+	.page {
+		border-inline: 1px solid var(--color-line);
+		box-shadow: 0 0 40px rgb(35 39 31 / 0.06);
+	}
 }
 
 img {
