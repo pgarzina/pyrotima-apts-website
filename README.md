@@ -1,5 +1,7 @@
 # Pyrotima Apartments
 
+[![Cloudflare deploy](https://github.com/pgarzina/pyrotima-apts-website/actions/workflows/deploy-status.yml/badge.svg)](https://github.com/pgarzina/pyrotima-apts-website/actions/workflows/deploy-status.yml)
+
 A fast, attractive accommodation website for [Pyrotima Apartments](https://pyrotima.apartments) in Zadar, Croatia. Built as a hands-on, end-to-end **vibe-coding learning project**, taking a real business website from initial planning and design through implementation and launch.
 
 The goal was to learn how to work with AI agents while delivering something useful for real guests: clear accommodation information, a responsive design, and a straightforward path to booking.

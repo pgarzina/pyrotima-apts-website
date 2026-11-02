@@ -1,0 +1,30 @@
+# Mirrors the result of Cloudflare's "Workers Builds" check for main, so the
+# badge in README.md shows whether the last deploy succeeded. Cloudflare still
+# does the actual build and deploy; this workflow only reports the outcome.
+name: Cloudflare deploy
+
+on:
+  check_run:
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  deploy-status:
+    if: >-
+      github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+      github.event.check_run.check_suite.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report Cloudflare result
+        env:
+          CONCLUSION: ${{ github.event.check_run.conclusion }}
+          SHA: ${{ github.event.check_run.head_sha }}
+          BUILD_URL: ${{ github.event.check_run.details_url }}
+        run: |
+          {
+            echo "### Cloudflare deploy: $CONCLUSION"
+            echo "Commit: \`${SHA:0:7}\` · [Build log on Cloudflare]($BUILD_URL)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Cloudflare build $CONCLUSION for ${SHA:0:7}: $BUILD_URL"
+          [ "$CONCLUSION" = "success" ]

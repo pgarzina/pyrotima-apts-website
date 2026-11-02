@@ -7,6 +7,12 @@
 3. Commit and push to `main` on GitHub.
 4. Cloudflare builds and deploys automatically; the change is live on
    https://pyrotima.apartments in about 1–2 minutes.
+5. The **Cloudflare deploy** badge at the top of the GitHub README shows
+   whether the last deploy of `main` succeeded. It comes from
+   `.github/workflows/deploy-status.yml`, which waits for Cloudflare's
+   "Workers Builds" check on each commit and passes or fails with it (the run
+   summary links to the Cloudflare build log). It updates once the build
+   finishes, so it shows the previous result while a build is running.
 
 ## Cloudflare
 
