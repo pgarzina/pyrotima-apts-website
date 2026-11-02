@@ -51,7 +51,7 @@
 
 - [ ] Optional: a **sharper host photo** (`src/assets/host.jpg`; the current one
       is a 180×180 crop of a small 240×320 photo, a bit soft on high-resolution screens; ideally 500px or more).
-- [ ] A **sharper aerial hero photo** (the current one is low resolution).
+- [x] A **sharper aerial hero photo** (replaced with a 1536×1024 peninsula shot).
 - [ ] Optional: trim the **Two-Bedroom gallery** from 38 photos to about 20.
 - [ ] Optional: add Airbnb to the unit pages' "Also on" links (currently
       Booking.com and Expedia there; Airbnb is on the homepage list).

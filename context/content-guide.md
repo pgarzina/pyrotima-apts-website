@@ -41,10 +41,10 @@ shows highlighted in yellow.
 
 ### Zadar photos
 - `src/assets/zadar-*.jpg`, imported at the top of `src/pages/index.astro`.
-  The hero is `zadar-old-town-aerial.jpg`; the four in the Location row are in
+  The hero is `zadar-peninsula-aerial.jpg`; the four in the Location row are in
   the `zadarPhotos` list with their captions.
-- The hero aerial photo is fairly low resolution; a sharper one would look
-  better on big screens (see [todo.md](todo.md)).
+- The hero aerial photo is 1536×1024; keep any replacement at least that
+  size (3:2) so it stays sharp on big screens.
 
 ### Social preview images
 - `public/img/og-home.jpg`, `og-room.jpg`, `og-studio.jpg`, `og-two-bedroom.jpg`
