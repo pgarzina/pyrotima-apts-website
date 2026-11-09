@@ -12,9 +12,9 @@ export const site = {
 	name: 'Pyrotima Apartments',
 	tagline: 'Zadar Old Town · Croatia',
 	address: {
-		street: 'Done Ive Prodana 12',
+		street: 'Don Ive Prodana 12',
 		city: 'Zadar, Croatia',
-		short: 'Done Ive Prodana 12, Zadar',
+		short: 'Don Ive Prodana 12, Zadar',
 		// The Pyrotima Apartments listing on Google Maps, used by the embedded
 		// map and the "Open in Google Maps" links
 		mapsCid: '1542722059888687924',
@@ -54,14 +54,14 @@ export const host = {
 
 export const units = [
 	{
-		id: 'room',
+		id: 'two-bedroom',
 		number: '01',
-		name: 'Room',
-		facts: 'Up to 2 guests · Queen-size bed · Private bathroom',
+		name: 'Two-Bedroom Apartment',
+		facts: 'Up to 4 guests · Two bedrooms · Kitchen',
 		description:
-			'A room with a queen-size bed, its own private bathroom, a small fridge, a kettle and a fold-out table for two. Air-conditioning, free WiFi and a flat-screen TV.',
-		image: 'room',
-		imageAlt: 'Room with queen-size bed, wardrobe and fold-out table',
+			'Two bedrooms, a living room with a sofa bed, a dining area and a fully equipped kitchen. Air-conditioning, free WiFi and a flat-screen TV.',
+		image: 'twoBedroom',
+		imageAlt: 'Two-Bedroom Apartment living room',
 	},
 	{
 		id: 'studio',
@@ -74,14 +74,14 @@ export const units = [
 		imageAlt: 'Studio with queen-size bed',
 	},
 	{
-		id: 'two-bedroom',
+		id: 'room',
 		number: '03',
-		name: 'Two-Bedroom Apartment',
-		facts: 'Up to 4 guests · Two bedrooms · Kitchen',
+		name: 'Room',
+		facts: 'Up to 2 guests · Queen-size bed · Private bathroom',
 		description:
-			'Two bedrooms, a living room with a sofa bed, a dining area and a fully equipped kitchen. Air-conditioning, free WiFi and a flat-screen TV.',
-		image: 'twoBedroom',
-		imageAlt: 'Two-Bedroom Apartment living room',
+			'A room with a queen-size bed, its own private bathroom, a small fridge, a kettle and a fold-out table for two. Air-conditioning, free WiFi and a flat-screen TV.',
+		image: 'room',
+		imageAlt: 'Room with queen-size bed, wardrobe and fold-out table',
 	},
 ] as const;
 

@@ -55,7 +55,7 @@ export const propertySchema = (base: URL) => ({
 	name: site.name,
 	url: abs('/', base),
 	description:
-		'A room, a studio and a two-bedroom apartment in Zadar Old Town, a few steps from the Duke’s Palace.',
+		'A two-bedroom apartment, a studio and a room in Zadar Old Town, a few steps from the Duke’s Palace.',
 	image: abs('/img/og-home.jpg', base),
 	address,
 	hasMap: site.address.mapsUrl,

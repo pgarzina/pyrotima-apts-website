@@ -53,7 +53,7 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 
 <BaseLayout
 	title="Pyrotima Apartments · Apartments in Zadar Old Town, Croatia"
-	description="Accommodation in Zadar Old Town: a room, a studio and a two-bedroom apartment a few steps from the Duke’s Palace. Free WiFi and air-conditioning."
+	description="Accommodation in Zadar Old Town: a two-bedroom apartment, a studio and a room, a few steps from the Duke’s Palace. Free WiFi and air-conditioning."
 >
 	<script is:inline slot="head" type="application/ld+json" set:html={structuredData} />
 	<div class="page">
@@ -75,7 +75,7 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 					<div class="eyebrow">{site.tagline}</div>
 					<h1>Three places to stay in Zadar’s Old Town.</h1>
 					<p class="lead">
-						A room, a studio and a two-bedroom apartment, a few steps from the Duke’s Palace and a
+						A two-bedroom apartment, a studio and a room, a few steps from the Duke’s Palace and a
 						minute’s walk from People’s Square. Each has free WiFi and air-conditioning.
 					</p>
 					<a href="#book" class="button hero-button">Book your stay</a>
@@ -396,6 +396,25 @@ const viewLabel = (slug: string) => `View the ${unitPages.find((u) => u.slug ===
 
 		.hero-button {
 			align-self: flex-start;
+		}
+	}
+
+	/*
+	  Desktop with a mouse: the card is see-through (limestone tint plus a blur of
+	  the photo behind it) and fades to solid when hovered or tabbed into.
+	  Touch screens can't hover, so they keep the solid card.
+	*/
+	@media (min-width: 901px) and (hover: hover) {
+		.hero-card {
+			background: color-mix(in srgb, var(--color-bg) 62%, transparent);
+			-webkit-backdrop-filter: blur(14px) saturate(1.1);
+			backdrop-filter: blur(14px) saturate(1.1);
+			transition: background 0.35s ease;
+		}
+
+		.hero-card:hover,
+		.hero-card:focus-within {
+			background: var(--color-bg);
 		}
 	}
 

@@ -64,7 +64,7 @@ context/                these notes (not part of the site)
 - **Units:** `src/data/units.ts` is the single source for each unit. The unit
   pages, homepage booking form, "Also listed on" Airbnb rows, sitemap and
   structured data are all generated from it. Order is always
-  Room → Studio → Two-Bedroom.
+  Two-Bedroom → Studio → Room.
 - **Homepage unit cards** use the short card text in `site.ts` (`units`) and
   the first photo of each unit (`room-01`, `studio-01`, `two-bedroom-01`).
 - **Head tags:** pages pass `title`, `description`, optional `image`,

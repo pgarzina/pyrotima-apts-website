@@ -16,7 +16,7 @@ export const privacy: Section[] = [
 	{
 		heading: 'Who we are',
 		paragraphs: [
-			`Pyrotima Apartments, Done Ive Prodana 12, Zadar, Croatia, is run by a private accommodation provider, who is responsible for the personal data described in this policy. You can reach us at ${site.email} or ${site.phone}.`,
+			`Pyrotima Apartments, Don Ive Prodana 12, Zadar, Croatia, is run by a private accommodation provider, who is responsible for the personal data described in this policy. You can reach us at ${site.email} or ${site.phone}.`,
 		],
 	},
 	{
@@ -73,7 +73,7 @@ export const privacy: Section[] = [
 
 // Legal notice: the key details, shown as a grid
 export const legalDetails = [
-	{ label: 'Address', value: 'Done Ive Prodana 12, Zadar, Croatia' },
+	{ label: 'Address', value: 'Don Ive Prodana 12, Zadar, Croatia' },
 	{ label: 'Phone', value: site.phone },
 	{ label: 'Email', value: site.email },
 ];
@@ -95,7 +95,7 @@ export const legalText: Section[] = [
 	{
 		heading: 'Complaints',
 		paragraphs: [
-			`If something about your stay wasn’t right, please tell us. You can send a written complaint to ${site.email} or by post to Done Ive Prodana 12, Zadar, Croatia. We reply within 15 days.`,
+			`If something about your stay wasn’t right, please tell us. You can send a written complaint to ${site.email} or by post to Don Ive Prodana 12, Zadar, Croatia. We reply within 15 days.`,
 		],
 	},
 ];

@@ -3,7 +3,7 @@
 ## The property
 
 - **Name:** Pyrotima Apartments
-- **Address:** Done Ive Prodana 12, Zadar, Croatia (Zadar Old Town, about 50 m
+- **Address:** Don Ive Prodana 12, Zadar, Croatia (Zadar Old Town, about 50 m
   from the Duke's Palace and People's Square)
 - **Operator:** a private accommodation provider (*mali iznajmljivač /
   iznajmljivač u domaćinstvu*), not a company. The name and registration details
