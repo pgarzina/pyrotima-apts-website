@@ -8,6 +8,19 @@
 */
 import { Image } from 'astro:assets';
 import { host } from '../data/site';
+// Messaging app icons (WhatsApp, Viber, Telegram from Simple Icons, CC0).
+// Each is shown in the app's own brand colour; SMS uses the site's green.
+import WhatsAppIcon from '../assets/icons/whatsapp.svg';
+import ViberIcon from '../assets/icons/viber.svg';
+import TelegramIcon from '../assets/icons/telegram.svg';
+import SmsIcon from '../assets/icons/sms.svg';
+
+const icons: Record<string, { Icon: typeof SmsIcon; color: string }> = {
+	WhatsApp: { Icon: WhatsAppIcon, color: '#25D366' },
+	Viber: { Icon: ViberIcon, color: '#7360F2' },
+	Telegram: { Icon: TelegramIcon, color: '#26A5E4' },
+	SMS: { Icon: SmsIcon, color: 'var(--color-green)' },
+};
 ---
 
 <section class="host" aria-labelledby="host-title">
@@ -40,17 +53,23 @@ import { host } from '../data/site';
 				<div class="host-messaging">
 					<span class="host-messaging-label">Message {host.name} on</span>
 					<ul>
-						{host.messaging.map((app) => (
+						{host.messaging.map((app) => {
+							const { Icon, color } = icons[app.name] ?? {};
+							return (
 							<li>
 								<a
 									href={app.href}
 									target={app.href.startsWith('https:') ? '_blank' : undefined}
 									rel={app.href.startsWith('https:') ? 'noopener' : undefined}
 								>
+									{Icon && (
+										<Icon class="host-messaging-icon" style={`fill: ${color}`} aria-hidden="true" />
+									)}
 									{app.name}
 								</a>
 							</li>
-						))}
+							);
+						})}
 					</ul>
 				</div>
 			)
@@ -165,19 +184,29 @@ import { host } from '../data/site';
 	}
 
 	.host-messaging a {
-		display: inline-block;
-		padding: 8px 16px;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 16px 8px 13px;
 		border: 1px solid var(--color-green);
 		border-radius: 999px;
 		font-size: 15px;
 		font-weight: 500;
 		color: var(--color-green);
-		transition: background 0.15s, color 0.15s;
+		transition: background 0.15s;
 	}
 
+	/* The colour itself is set per app in the markup above */
+	.host-messaging-icon {
+		width: 18px;
+		height: 18px;
+		flex-shrink: 0;
+		fill: currentColor;
+	}
+
+	/* Light fill on hover, so the brand-coloured icons stay visible */
 	.host-messaging a:hover {
 		opacity: 1;
-		background: var(--color-green);
-		color: var(--color-cream);
+		background: var(--color-card);
 	}
 </style>
