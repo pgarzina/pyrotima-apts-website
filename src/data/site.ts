@@ -40,6 +40,16 @@ export const host = {
 	phone: '+385 92 423 7328',
 	phoneLink: '+385924237328',
 	email: 'agarzina@gmail.com',
+	// Messaging apps the host answers on, shown as buttons under the phone and
+	// email. Remove a line to hide that app. Telegram: if the host sets a
+	// @username, use https://t.me/<username> instead (more reliable than the
+	// phone number, which depends on the host's Telegram privacy settings).
+	messaging: [
+		{ name: 'WhatsApp', href: 'https://wa.me/385924237328' },
+		{ name: 'Viber', href: 'viber://chat?number=%2B385924237328' },
+		{ name: 'Telegram', href: 'https://t.me/+385924237328' },
+		{ name: 'SMS', href: 'sms:+385924237328' },
+	],
 };
 
 export const units = [

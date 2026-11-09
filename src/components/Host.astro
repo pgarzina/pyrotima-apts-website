@@ -35,6 +35,26 @@ import { host } from '../data/site';
 			<a href={`tel:${host.phoneLink}`}>{host.phone}</a>
 			<a href={`mailto:${host.email}`}>{host.email}</a>
 		</div>
+		{
+			host.messaging.length > 0 && (
+				<div class="host-messaging">
+					<span class="host-messaging-label">Message {host.name} on</span>
+					<ul>
+						{host.messaging.map((app) => (
+							<li>
+								<a
+									href={app.href}
+									target={app.href.startsWith('https:') ? '_blank' : undefined}
+									rel={app.href.startsWith('https:') ? 'noopener' : undefined}
+								>
+									{app.name}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			)
+		}
 	</div>
 </section>
 
@@ -121,5 +141,43 @@ import { host } from '../data/site';
 		font-weight: 500;
 		color: var(--color-green);
 		overflow-wrap: anywhere;
+	}
+
+	/* Messaging apps: a row of small outlined buttons */
+	.host-messaging {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.host-messaging-label {
+		font-size: 14px;
+		color: var(--color-subtle);
+	}
+
+	.host-messaging ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.host-messaging a {
+		display: inline-block;
+		padding: 8px 16px;
+		border: 1px solid var(--color-green);
+		border-radius: 999px;
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--color-green);
+		transition: background 0.15s, color 0.15s;
+	}
+
+	.host-messaging a:hover {
+		opacity: 1;
+		background: var(--color-green);
+		color: var(--color-cream);
 	}
 </style>
