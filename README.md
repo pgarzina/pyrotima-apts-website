@@ -29,7 +29,9 @@ The reasoning behind each of these is in the [decisions log](context/decisions.m
 
 ## AI agents used
 
-- **ChatGPT** — Initial planning and supporting tasks, including Cloudflare setup, analytics, and double-checking Claude's work.
+I started in ChatGPT for meta prompting and planning, then switched to Claude Design for the designs and Claude Code for the implementation.
+
+- **ChatGPT** — Meta prompting and initial planning, plus supporting tasks including Cloudflare setup, analytics, and double-checking Claude's work.
 - **Claude Design** — Exploring and refining the website's visual identity and design.
 - **Claude Code** — Implementing the website and iterating on features and fixes.
 
