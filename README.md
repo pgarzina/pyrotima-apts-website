@@ -2,9 +2,30 @@
 
 [![Cloudflare deploy](https://github.com/pgarzina/pyrotima-apts-website/actions/workflows/deploy-status.yml/badge.svg)](https://github.com/pgarzina/pyrotima-apts-website/actions/workflows/deploy-status.yml)
 
-A fast, attractive accommodation website for [Pyrotima Apartments](https://pyrotima.apartments) in Zadar, Croatia. Built as a hands-on, end-to-end **vibe-coding learning project**, taking a real business website from initial planning and design through implementation and launch.
+**Live site: [pyrotima.apartments](https://pyrotima.apartments)**
+
+A fast, attractive accommodation website for Pyrotima Apartments, three holiday rentals in Zadar's Old Town, Croatia. Built as a hands-on, end-to-end **vibe-coding learning project**, taking a real business website from initial planning and design through implementation and launch.
 
 The goal was to learn how to work with AI agents while delivering something useful for real guests: clear accommodation information, a responsive design, and a straightforward path to booking.
+
+![Pyrotima Apartments homepage](docs/screenshots/desktop.jpg)
+
+<p align="center">
+  <img src="docs/screenshots/unit.jpg" alt="Two-Bedroom Apartment page with photo gallery" width="68%">
+  &nbsp;
+  <img src="docs/screenshots/mobile.jpg" alt="Homepage on a phone" width="22%">
+</p>
+
+## Highlights
+
+- **Real users, real business.** The site is live and takes guests from browsing to booking for three units (a two-bedroom apartment, a studio and a room).
+- **Fast and low-maintenance.** A static Astro site with a single runtime dependency, served from Cloudflare's edge and deployed automatically on every push to `main`.
+- **Booking that fits how guests think.** One form with a unit choice routes guests to the right Rentlio booking page, because Rentlio can't be embedded in an iframe.
+- **Privacy by default.** Google Analytics 4 with Consent Mode v2 loads nothing until the visitor accepts, the Accept and Reject buttons carry equal weight, and the Google map loads only on click.
+- **Search-ready.** Per-page metadata, structured data, a generated sitemap and robots.txt, and Google Search Console set up for indexing.
+- **Content separated from layout.** All text, units and legal content live in `src/data/`, so the owner's details can change without touching components.
+
+The reasoning behind each of these is in the [decisions log](context/decisions.md).
 
 ## AI agents used
 
